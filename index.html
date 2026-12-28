@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Insignia v4.0 — DLT 2025 Contribution Portal</title>
+  <title>Insignia v5.0 — DLT 2025 Contribution Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -38,21 +38,80 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Trending Floating Transparent Bubbles */
+    .bubble-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bubble {
+      position: absolute;
+      bottom: -120px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), rgba(124, 77, 255, 0.14) 58%, rgba(124, 77, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(2px);
+      animation: floatUp linear infinite;
+    }
+    .purple-card .bubble {
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.08) 65%, rgba(255, 255, 255, 0.01) 100%);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+      15% { opacity: 0.75; }
+      50% { transform: translateY(-55vh) translateX(18px) scale(1.06); }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-118vh) translateX(-14px) scale(0.95); opacity: 0; }
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(236, 234, 245, 0.9);
+      box-shadow: 0 12px 30px -16px rgba(91, 33, 182, 0.16);
+    }
+    .app-shell-layer {
+      position: relative;
+      z-index: 10;
+    }
+
   </style>
 </head>
 <body class="min-h-screen antialiased pb-24">
+  <!-- Floating Transparent Bubbles Background -->
+  <div class="bubble-bg" aria-hidden="true">
+    <span class="bubble" style="width:72px;height:72px;left:6%;animation-duration:18s;animation-delay:0s;"></span>
+    <span class="bubble" style="width:44px;height:44px;left:22%;animation-duration:14s;animation-delay:2.5s;"></span>
+    <span class="bubble" style="width:96px;height:96px;left:45%;animation-duration:23s;animation-delay:1s;"></span>
+    <span class="bubble" style="width:52px;height:52px;left:68%;animation-duration:16s;animation-delay:4s;"></span>
+    <span class="bubble" style="width:84px;height:84px;left:84%;animation-duration:21s;animation-delay:0.8s;"></span>
+    <span class="bubble" style="width:36px;height:36px;left:34%;animation-duration:13s;animation-delay:6s;"></span>
+    <span class="bubble" style="width:60px;height:60px;left:58%;animation-duration:19s;animation-delay:3.2s;"></span>
+  </div>
 
   <!-- ==================== GET STARTED OVERLAY ==================== -->
   <div id="getStartedScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-between p-6 text-white purple-card overflow-y-auto">
-    <div class="w-full max-w-md flex items-center justify-between pt-2">
+    <div class="bubble-bg" aria-hidden="true">
+      <span class="bubble" style="width:88px;height:88px;left:8%;animation-duration:17s;animation-delay:0s;"></span>
+      <span class="bubble" style="width:50px;height:50px;left:28%;animation-duration:14s;animation-delay:2s;"></span>
+      <span class="bubble" style="width:110px;height:110px;left:62%;animation-duration:22s;animation-delay:1s;"></span>
+      <span class="bubble" style="width:42px;height:42px;left:82%;animation-duration:15s;animation-delay:3.5s;"></span>
+      <span class="bubble" style="width:64px;height:64px;left:48%;animation-duration:19s;animation-delay:5s;"></span>
+    </div>
+    <div class="relative z-10 w-full max-w-md flex items-center justify-between pt-2">
       <div class="flex items-center gap-2.5">
         <span class="h-10 w-10 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center font-extrabold text-lg border border-white/30">I</span>
-        <span class="font-bold text-lg tracking-tight">Insignia v4.0</span>
+        <span class="font-bold text-lg tracking-tight">Insignia v5.0</span>
       </div>
       <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 border border-white/25">₹1,400 Fixed</span>
     </div>
 
-    <div class="w-full max-w-md my-8 space-y-6">
+    <div class="relative z-10 w-full max-w-md my-8 space-y-6">
       <div class="space-y-3">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-medium">
           <span class="h-2 w-2 rounded-full bg-emerald-300 animate-pulse"></span>
@@ -91,13 +150,18 @@
       </div>
     </div>
 
-    <div class="w-full max-w-md space-y-3 pb-4">
+    <div class="relative z-10 w-full max-w-md space-y-3 pb-4">
       <button id="getStartedBtn" type="button" class="w-full py-4 rounded-2xl bg-white text-violet-700 font-bold text-base shadow-xl active:scale-[0.98] transition">
         Get Started as Coordinator &rarr;
       </button>
-      <button id="getStartedAdminBtn" type="button" class="w-full py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/25 transition">
-        Akashu? Open Admin Sign In
-      </button>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="getStartedViewerBtn" type="button" class="py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs border border-white/30 backdrop-blur transition active:scale-[0.98]">
+          👀 View Only (Others)
+        </button>
+        <button id="getStartedAdminBtn" type="button" class="py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/25 backdrop-blur transition active:scale-[0.98]">
+          Admin Sign In
+        </button>
+      </div>
     </div>
   </div>
 
@@ -113,13 +177,13 @@
   </div>
 
   <!-- ==================== MAIN APP SHELL ==================== -->
-  <div class="max-w-lg mx-auto px-4 pt-5 space-y-5">
+  <div class="app-shell-layer max-w-lg mx-auto px-4 pt-5 space-y-5">
 
     <!-- Top Header -->
     <header class="flex items-center justify-between">
       <div>
         <p id="headerSub" class="text-xs font-medium text-violet-700">Hello, Coordinator</p>
-        <h1 id="headerName" class="text-xl font-extrabold text-slate-900 tracking-tight">Ajeet (Insignia)</h1>
+        <h1 id="headerName" class="text-xl font-extrabold text-slate-900 tracking-tight">Insignia Portal</h1>
       </div>
       <div class="flex items-center gap-2">
         <span id="roleChip" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-100 text-violet-700">
@@ -212,7 +276,7 @@
       </section>
 
       <!-- Live Contributions -->
-      <section class="soft-card rounded-3xl p-4 space-y-3">
+      <section class="glass-card rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-slate-900">Live Contributions</h2>
           <span id="authStatusText" class="text-[11px] font-medium text-violet-600">Connecting...</span>
@@ -234,7 +298,7 @@
 
     <!-- ========== TAB 2: ADD ENTRY ========== -->
     <main id="tabAdd" class="hidden space-y-4">
-      <section class="soft-card rounded-3xl p-5 space-y-4">
+      <section class="glass-card rounded-3xl p-5 space-y-4">
         <div class="flex items-start justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">Add Payment Entry</h2>
@@ -326,7 +390,7 @@
 
     <!-- ========== TAB 3: 60-BATCHMATE TRACKER ========== -->
     <main id="tabBatch" class="hidden space-y-4">
-      <section class="soft-card rounded-3xl p-4 space-y-3">
+      <section class="glass-card rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-base font-extrabold text-slate-900">60-Student Tracker</h2>
@@ -345,7 +409,7 @@
 
     <!-- ========== TAB 4: COORDINATORS (ADMIN) ========== -->
     <main id="tabCoordinators" class="hidden space-y-4">
-      <section class="soft-card rounded-3xl p-5 space-y-4">
+      <section class="glass-card rounded-3xl p-5 space-y-4">
         <div class="flex items-start justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">Coordinators</h2>
@@ -434,8 +498,11 @@
       <form id="pinForm" class="p-6 space-y-3.5">
         <p id="pinModalDesc" class="text-xs text-slate-500">Your coordinator email is prefilled. Enter your access code (min 6 characters) to add entries.</p>
         <div>
-          <label for="coordLoginEmail" class="block text-xs font-semibold text-slate-700 mb-1">Coordinator Email</label>
-          <input id="coordLoginEmail" type="email" required class="w-full rounded-2xl bg-violet-50/70 border border-violet-200 px-3.5 py-2.5 text-sm font-mono text-slate-800 focus:outline-none focus:border-violet-500" />
+          <div class="flex items-center justify-between mb-1">
+            <label for="coordLoginEmail" class="block text-xs font-semibold text-slate-700">Coordinator Email</label>
+            <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">Locked 🔒</span>
+          </div>
+          <input id="coordLoginEmail" type="email" required readonly aria-readonly="true" tabindex="-1" class="w-full rounded-2xl bg-slate-100 border border-slate-200 px-3.5 py-2.5 text-sm font-mono text-slate-500 cursor-not-allowed select-none focus:outline-none" />
         </div>
         <div>
           <label for="pinInput" class="block text-xs font-semibold text-slate-700 mb-1">Access Code / Password</label>
@@ -781,6 +848,7 @@
         return;
       }
       if (isCoordinator) {
+        if (unsubscribeRecords) { unsubscribeRecords(); unsubscribeRecords = null; }
         await signOut(auth);
         await signInAnonymously(auth);
         showGreeting("Signed out", "Switched back to read-only view.");
@@ -876,6 +944,12 @@
       if (!canAddEntries()) {
         openPinModal("unlock", "tabAdd");
       }
+    });
+    document.getElementById("getStartedViewerBtn").addEventListener("click", () => {
+      sessionStorage.setItem("insignia_started", "1");
+      getStartedScreen.classList.add("hidden");
+      switchTab("tabHome", true);
+      showGreeting("Viewer Mode", "Live read-only DLT 2025 contribution tracker.");
     });
     document.getElementById("getStartedAdminBtn").addEventListener("click", () => {
       sessionStorage.setItem("insignia_started", "1");
@@ -1121,8 +1195,8 @@
         homeExportLabel.textContent = "Admin CSV";
         authStatusText.textContent = "Coordinator active";
       } else {
-        headerSub.textContent = "Live Tracker";
-        headerName.textContent = `${activeCoordName} (Insignia)`;
+        headerSub.textContent = "Live Tracker • DLT 2025";
+        headerName.textContent = "Insignia Portal";
         roleChip.textContent = "Viewer";
         roleChip.className = "px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-100 text-violet-700";
         headerAuthBtn.textContent = "Admin";
@@ -1158,6 +1232,7 @@
 
     async function handleAuthButton() {
       if (isAdmin || isCoordinator) {
+        if (unsubscribeRecords) { unsubscribeRecords(); unsubscribeRecords = null; }
         await signOut(auth);
         await signInAnonymously(auth);
         showGreeting("Signed out", "Switched back to Read-Only View.");
@@ -1241,6 +1316,7 @@
         renderTracker();
         if (lockedInput.value) applyPersonShiftState(lockedInput.value);
       }, (err) => {
+        if (!auth.currentUser && err?.code === "permission-denied") return;
         console.error(err);
         document.getElementById("recordsList").innerHTML =
           `<p class="py-6 text-center text-xs text-rose-500">Firestore error: ${esc(err.message)}</p>`;
@@ -1452,7 +1528,7 @@
       });
 
       const digest = [
-        "*Insignia v4.0 — DLT 2025 Dues Update*",
+        "*Insignia v5.0 — DLT 2025 Dues Update*",
         `Total Collected: ₹${totalCollected.toLocaleString("en-IN")} / ₹${targetTotal.toLocaleString("en-IN")}`,
         `Remaining Due: ₹${remainingTotal.toLocaleString("en-IN")}`,
         `Settled: ${settledCount}/60 • Pending/Due: ${unpaidLines.length}`,
@@ -1511,7 +1587,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "insignia-v4.0-contributions.csv";
+      a.download = "insignia-v5.0-contributions.csv";
       a.click();
       URL.revokeObjectURL(url);
     });
