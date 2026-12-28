@@ -3,34 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Insignia v2.1 — DLT 2025 Contribution Portal</title>
+  <title>Insignia v3.0 — DLT 2025 Contribution Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       --primary: #6D3DF5;
       --primary-dark: #4B22C5;
-      --primary-soft: #F1ECFF;
       --surface: #FFFFFF;
       --bg: #F6F5FA;
     }
     body {
-      background: linear-gradient(180deg, #EDE9FE 0%, #F6F5FA 28%, #F6F5FA 100%);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(124, 77, 255, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 92% 10%, rgba(91, 33, 182, 0.12) 0%, transparent 40%),
+        #F6F5FA;
       color: #1E1B2E;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
     .purple-card {
       background: linear-gradient(135deg, #7C4DFF 0%, #5B21B6 100%);
-      box-shadow: 0 18px 36px -12px rgba(91, 33, 182, 0.45);
+      box-shadow: 0 20px 38px -14px rgba(91, 33, 182, 0.45);
     }
     .soft-card {
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid #ECEAF5;
-      box-shadow: 0 8px 24px -10px rgba(30, 27, 46, 0.08);
+      box-shadow: 0 10px 26px -14px rgba(30, 27, 46, 0.12);
     }
     .bottom-nav {
       background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       border-top: 1px solid #ECEAF5;
       box-shadow: 0 -8px 24px -12px rgba(30, 27, 46, 0.1);
     }
@@ -45,7 +47,7 @@
     <div class="w-full max-w-md flex items-center justify-between pt-2">
       <div class="flex items-center gap-2.5">
         <span class="h-10 w-10 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center font-extrabold text-lg border border-white/30">I</span>
-        <span class="font-bold text-lg tracking-tight">Insignia</span>
+        <span class="font-bold text-lg tracking-tight">Insignia v3.0</span>
       </div>
       <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 border border-white/25">₹1,400 Fixed</span>
     </div>
@@ -54,13 +56,13 @@
       <div class="space-y-3">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-medium">
           <span class="h-2 w-2 rounded-full bg-emerald-300 animate-pulse"></span>
-          Live Shared Contribution Portal
+          Coordinator Passcode Protected
         </div>
         <h1 class="text-4xl font-extrabold leading-tight tracking-tight">
           Welcome, <span class="text-violet-200">Ajeet!</span>
         </h1>
         <p class="text-violet-100/90 text-sm leading-relaxed">
-          You are logged in with <strong class="text-white">Coordinator Access</strong> for the DLT 2025 batch. Fixed fee is <strong class="text-white">₹1,400</strong>—underpayments auto-mark as <strong class="text-white">Partial</strong>, and 2nd installments auto-fill the remaining balance.
+          You are set up for <strong class="text-white">Coordinator Access</strong> on the DLT 2025 batch portal. A quick 4-digit passcode stops random link visitors from logging entries—without needing full Admin sign-in.
         </p>
       </div>
 
@@ -68,22 +70,22 @@
         <div class="flex items-center gap-3">
           <div class="h-10 w-10 rounded-2xl bg-white/20 flex items-center justify-center text-sm font-bold">01</div>
           <div>
-            <p class="text-sm font-semibold">Coordinator Mode (Add Only)</p>
-            <p class="text-xs text-violet-100/80">View all 60 batchmates & add payment entries with zero typos.</p>
+            <p class="text-sm font-semibold">Coordinator Passcode Lock</p>
+            <p class="text-xs text-violet-100/80">4-digit PIN guards Add Entry & locks automatically after 30 mins or logout.</p>
           </div>
         </div>
         <div class="flex items-center gap-3">
           <div class="h-10 w-10 rounded-2xl bg-white/20 flex items-center justify-center text-sm font-bold">02</div>
           <div>
             <p class="text-sm font-semibold">Smart ₹1,400 Partial & 2nd Shift</p>
-            <p class="text-xs text-violet-100/80">Less than ₹1,400 becomes Partial; 2nd shift auto-fetches remaining dues.</p>
+            <p class="text-xs text-violet-100/80">Underpayments stay Partial; 2nd shift auto-fetches remaining dues.</p>
           </div>
         </div>
         <div class="flex items-center gap-3">
           <div class="h-10 w-10 rounded-2xl bg-white/20 flex items-center justify-center text-sm font-bold">03</div>
           <div>
-            <p class="text-sm font-semibold">Admin Controls</p>
-            <p class="text-xs text-violet-100/80">Edit, delete & CSV export stay locked behind Akashu's Admin Login.</p>
+            <p class="text-sm font-semibold">WhatsApp Dues Digest</p>
+            <p class="text-xs text-violet-100/80">WA button copies total collection + exact list of unpaid/due batchmates.</p>
           </div>
         </div>
       </div>
@@ -104,7 +106,7 @@
     <div class="purple-card text-white rounded-2xl px-4 py-3.5 shadow-2xl flex items-center justify-between gap-3 border border-white/25">
       <div>
         <p id="greetingTitle" class="text-sm font-bold">Welcome back, Akashu!</p>
-        <p id="greetingSubtitle" class="text-xs text-violet-100/90">Admin privileges unlocked — Edit, Delete & CSV ready.</p>
+        <p id="greetingSubtitle" class="text-xs text-violet-100/90">Admin privileges unlocked.</p>
       </div>
       <button id="closeGreetingBtn" type="button" class="text-white/80 hover:text-white text-lg font-bold px-1">&times;</button>
     </div>
@@ -137,7 +139,7 @@
         <div class="absolute -left-6 -bottom-10 h-28 w-28 rounded-full bg-white/10"></div>
         <div class="relative z-10 space-y-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-violet-100">Total Collected • Target ₹84,000 (₹1,400 × 60)</span>
+            <span class="text-xs font-medium text-violet-100">Total Collected • Target ₹84,000</span>
             <span id="syncDot" class="inline-flex items-center gap-1.5 text-[11px] bg-white/15 px-2.5 py-1 rounded-full">
               <span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
               Live
@@ -145,9 +147,8 @@
           </div>
           <div>
             <p id="totalCollected" class="text-4xl font-extrabold tracking-tight">₹0</p>
-            <p id="collectedMeta" class="text-xs text-violet-100/85 mt-1">0 entries • 0/60 settled (₹1,400) • ₹84,000 remaining</p>
+            <p id="collectedMeta" class="text-xs text-violet-100/85 mt-1">0/60 settled • ₹84,000 remaining</p>
           </div>
-          <!-- Progress bar -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-[11px] font-medium text-violet-100">
               <span>Collection Progress</span>
@@ -184,7 +185,7 @@
         </button>
         <button id="shareSummaryBtn" type="button" class="soft-card rounded-2xl p-3 flex flex-col items-center gap-1.5 active:scale-95 transition">
           <span class="h-9 w-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm">WA</span>
-          <span class="text-[11px] font-semibold text-slate-700">Share</span>
+          <span class="text-[11px] font-semibold text-slate-700">Dues WA</span>
         </button>
         <button type="button" data-jump="tabBatch" class="soft-card rounded-2xl p-3 flex flex-col items-center gap-1.5 active:scale-95 transition">
           <span class="h-9 w-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm">60</span>
@@ -196,7 +197,21 @@
         </button>
       </section>
 
-      <!-- Recent Transactions -->
+      <!-- Coordinator PIN Status Bar -->
+      <section class="soft-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="pinDot" class="h-2.5 w-2.5 rounded-full bg-amber-400 shrink-0"></span>
+          <div class="min-w-0">
+            <p id="pinStatusTitle" class="text-xs font-bold text-slate-800 truncate">Coordinator PIN Locked</p>
+            <p id="pinStatusSub" class="text-[10px] text-slate-500 truncate">Tap Unlock PIN before adding payments</p>
+          </div>
+        </div>
+        <button id="pinActionBtn" type="button" class="px-3 py-1.5 rounded-xl bg-violet-600 text-white text-[11px] font-bold shrink-0 active:scale-95 transition">
+          Unlock PIN
+        </button>
+      </section>
+
+      <!-- Live Contributions -->
       <section class="soft-card rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-slate-900">Live Contributions</h2>
@@ -217,7 +232,7 @@
       </section>
     </main>
 
-    <!-- ========== TAB 2: ADD ENTRY (LOCKED SELECTOR + SMART ₹1,400) ========== -->
+    <!-- ========== TAB 2: ADD ENTRY ========== -->
     <main id="tabAdd" class="hidden space-y-4">
       <section class="soft-card rounded-3xl p-5 space-y-4">
         <div class="flex items-start justify-between gap-2">
@@ -231,7 +246,6 @@
         </div>
 
         <form id="contributionForm" class="space-y-4">
-          <!-- Locked Batchmate Input -->
           <div class="relative space-y-1.5">
             <div class="flex items-center justify-between">
               <label for="contributorSearch" class="text-xs font-semibold text-slate-700">Batchmate Name (Locked)</label>
@@ -252,7 +266,6 @@
             <p id="lockWarning" class="hidden text-[11px] font-medium text-rose-600">Please tap a batchmate from the dropdown list to lock your selection.</p>
           </div>
 
-          <!-- Smart Previous Payment / 2nd Shift Box -->
           <div id="shiftInfoBox" class="hidden rounded-2xl bg-violet-50 border border-violet-200 p-3.5 text-xs text-violet-900 space-y-1.5">
             <div class="flex items-center justify-between">
               <span id="shiftInfoTitle" class="font-bold">Previous Payments Found</span>
@@ -264,7 +277,6 @@
             </button>
           </div>
 
-          <!-- Amount + Quick Chips -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <label for="amountInput" class="text-xs font-semibold text-slate-700">Amount (₹)</label>
@@ -330,29 +342,122 @@
         <div id="trackerList" class="divide-y divide-slate-100 max-h-[60vh] overflow-y-auto no-scrollbar"></div>
       </section>
     </main>
+
+    <!-- ========== TAB 4: COORDINATORS (ADMIN) ========== -->
+    <main id="tabCoordinators" class="hidden space-y-4">
+      <section class="soft-card rounded-3xl p-5 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Coordinators</h2>
+            <p class="text-xs text-slate-500">View and update Ajeet's entry passcode for Add Entry.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 shrink-0">Admin Only</span>
+        </div>
+
+        <div id="coordAdminLockedNotice" class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 space-y-2">
+          <p class="font-bold">Admin Sign In Required</p>
+          <p>Sign in with <code class="font-semibold">Ak005official@gmail.com</code> to view or change Ajeet's passcode.</p>
+          <button id="coordOpenAdminBtn" type="button" class="px-3.5 py-2 rounded-xl bg-violet-700 text-white font-bold text-xs">
+            Sign In as Admin
+          </button>
+        </div>
+
+        <div id="coordAdminPanel" class="hidden space-y-4">
+          <div class="rounded-2xl bg-violet-50 border border-violet-200 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-violet-900">Ajeet Kumar Rastogi</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-700 text-white">DLT/03</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div>
+                <p class="text-[11px] text-violet-700">Current Active Passcode</p>
+                <p id="coordCurrentPinDisplay" class="text-2xl font-extrabold tracking-[0.25em] text-slate-900">••••</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="toggleCoordPinMaskBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-violet-200 text-xs font-bold text-violet-700">
+                  Show
+                </button>
+                <button id="copyCoordPinBtn" type="button" class="px-3 py-1.5 rounded-xl bg-violet-700 text-white text-xs font-bold">
+                  Copy
+                </button>
+              </div>
+            </div>
+            <p id="coordPinMeta" class="text-[10px] text-violet-700/80">Source: Embedded default</p>
+          </div>
+
+          <form id="coordPinUpdateForm" class="space-y-3">
+            <div>
+              <label for="newCoordPinInput" class="block text-xs font-semibold text-slate-700 mb-1">Update Ajeet's Passcode (4–6 digits)</label>
+              <input id="newCoordPinInput" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" required placeholder="e.g. 4829" class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-3 text-base font-bold tracking-[0.25em] text-slate-900 focus:outline-none focus:border-violet-500" />
+            </div>
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 py-3 rounded-2xl purple-card text-white font-bold text-xs active:scale-[0.98] transition">
+                Save New Passcode
+              </button>
+              <button id="resetEmbeddedPinBtn" type="button" class="px-4 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-xs">
+                Reset Default
+              </button>
+            </div>
+            <p id="coordSaveFeedback" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2"></p>
+          </form>
+
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            <strong>Security note:</strong> Because GitHub Pages is a static frontend, any value embedded in <code class="font-mono">index.html</code> can be inspected in browser source. Storing overrides in Firestore (<code class="font-mono">config/coordinators</code>) lets you rotate Ajeet's PIN remotely; for strict server-side auth, use Firebase Auth / Cloud Functions.
+          </p>
+        </div>
+      </section>
+    </main>
   </div>
 
   <!-- ==================== BOTTOM NAVIGATION ==================== -->
   <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40">
-    <div class="max-w-lg mx-auto grid grid-cols-4 px-2 py-2.5">
+    <div class="max-w-lg mx-auto grid grid-cols-5 px-1.5 py-2.5">
       <button type="button" data-tab="tabHome" class="nav-btn flex flex-col items-center gap-0.5 text-violet-700">
         <span class="text-base font-bold">⌂</span>
-        <span class="text-[11px] font-bold">Home</span>
+        <span class="text-[10px] font-bold">Home</span>
       </button>
       <button type="button" data-tab="tabAdd" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400">
         <span class="text-base font-bold">+</span>
-        <span class="text-[11px] font-semibold">Add</span>
+        <span class="text-[10px] font-semibold">Add</span>
       </button>
       <button type="button" data-tab="tabBatch" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400">
         <span class="text-base font-bold">☰</span>
-        <span class="text-[11px] font-semibold">Batch</span>
+        <span class="text-[10px] font-semibold">Batch</span>
+      </button>
+      <button type="button" data-tab="tabCoordinators" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400">
+        <span class="text-base font-bold">🔑</span>
+        <span class="text-[10px] font-semibold">Coords</span>
       </button>
       <button id="navAdminBtn" type="button" class="flex flex-col items-center gap-0.5 text-slate-400">
         <span class="text-base font-bold">★</span>
-        <span id="navAdminLabel" class="text-[11px] font-semibold">Admin</span>
+        <span id="navAdminLabel" class="text-[10px] font-semibold">Admin</span>
       </button>
     </div>
   </nav>
+
+  <!-- ==================== COORDINATOR PASSCODE MODAL ==================== -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-sm bg-white rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl">
+      <div class="purple-card px-6 py-5 text-white flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-violet-200 font-semibold">Coordinator Guard</p>
+          <h3 id="pinModalTitle" class="text-lg font-extrabold">Enter Ajeet's PIN</h3>
+        </div>
+        <button id="closePinModalBtn" type="button" class="h-8 w-8 rounded-full bg-white/15 flex items-center justify-center text-lg">&times;</button>
+      </div>
+      <form id="pinForm" class="p-6 space-y-4">
+        <p id="pinModalDesc" class="text-xs text-slate-500">Enter your 4-digit coordinator passcode to enable payment entry.</p>
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" required placeholder="4–6 digit PIN" class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-center text-2xl font-extrabold tracking-[0.35em] text-slate-900 focus:outline-none focus:border-violet-500" />
+        <p id="pinError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+        <button id="pinSubmitBtn" type="submit" class="w-full py-3.5 rounded-2xl purple-card text-white font-bold text-sm active:scale-[0.98] transition">
+          Unlock Coordinator Mode
+        </button>
+        <button id="resetPinBtn" type="button" class="hidden w-full py-2 text-xs font-semibold text-violet-700 hover:underline">
+          Change Coordinator PIN
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- ==================== ADMIN LOGIN MODAL ==================== -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -368,7 +473,7 @@
         <p class="text-xs text-slate-500">Sign in with your authorized Admin account to edit, delete, or export contribution records.</p>
         <div>
           <label for="adminEmail" class="block text-xs font-semibold text-slate-700 mb-1">Admin Email</label>
-          <input id="adminEmail" type="email" required placeholder="akash@..." class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:border-violet-500" />
+          <input id="adminEmail" type="email" required placeholder="Ak005official@gmail.com" class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:border-violet-500" />
         </div>
         <div>
           <label for="adminPassword" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
@@ -379,6 +484,30 @@
           Unlock Admin Dashboard
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- ==================== WHATSAPP PREVIEW MODAL ==================== -->
+  <div id="waPreviewModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl">
+      <div class="purple-card px-6 py-4 text-white flex items-center justify-between">
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-violet-200 font-semibold">WhatsApp Digest Preview</p>
+          <h3 id="waPreviewTitle" class="text-base font-extrabold">Review Before Sharing</h3>
+        </div>
+        <button id="closeWaPreviewBtn" type="button" class="h-8 w-8 rounded-full bg-white/15 flex items-center justify-center text-lg">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <textarea id="waPreviewText" rows="11" class="w-full rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-800 leading-relaxed focus:outline-none focus:border-violet-500"></textarea>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="copyWaPreviewBtn" type="button" class="py-3 rounded-2xl bg-violet-50 text-violet-700 font-bold text-xs active:scale-95 transition">
+            Copy Digest
+          </button>
+          <button id="openWaConfirmBtn" type="button" class="py-3 rounded-2xl bg-emerald-600 text-white font-bold text-xs active:scale-95 transition">
+            Open WhatsApp
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -444,6 +573,8 @@
       updateDoc,
       deleteDoc,
       doc,
+      getDoc,
+      setDoc,
       onSnapshot,
       query,
       orderBy,
@@ -513,6 +644,11 @@
       "Shivani Devi"
 ];
     const FIXED_TARGET = 1400;
+    const EMBEDDED_AJEET_PIN = "2025"; // Embedded default (note: visible in client source)
+    const PIN_UNLOCK_KEY = "insignia_coord_pin_until_v3";
+    const PIN_TTL_MS = 30 * 60 * 1000;
+    let activeCoordinatorPin = EMBEDDED_AJEET_PIN;
+    let coordinatorPinUpdatedAt = "Embedded default";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBRpZjOh0_CL7Xnt2e_jiVQ524LUCqsKQM",
@@ -534,6 +670,8 @@
     let unsubscribeRecords = null;
     let greetingTimer = null;
     let currentRemainingDue = FIXED_TARGET;
+    let pinMode = "unlock"; // "setup" | "unlock"
+    let pendingTabAfterPin = null;
 
     function esc(value) {
       return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -545,9 +683,228 @@
       }[ch]));
     }
 
+    async function hashPin(pin) {
+      const enc = new TextEncoder().encode(`insignia-v3:${pin}`);
+      const buf = await crypto.subtle.digest("SHA-256", enc);
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    let coordPinRevealed = false;
+    const coordConfigDocRef = doc(db, "config", "coordinators");
+
+    function isCoordinatorPinUnlocked() {
+      if (isAdmin) return true;
+      const until = Number(localStorage.getItem(PIN_UNLOCK_KEY) || 0);
+      return Date.now() < until;
+    }
+
+    function renderCoordinatorAdminPanel() {
+      const lockedNotice = document.getElementById("coordAdminLockedNotice");
+      const panel = document.getElementById("coordAdminPanel");
+      if (!isAdmin) {
+        lockedNotice.classList.remove("hidden");
+        panel.classList.add("hidden");
+        return;
+      }
+      lockedNotice.classList.add("hidden");
+      panel.classList.remove("hidden");
+      const display = document.getElementById("coordCurrentPinDisplay");
+      const toggleBtn = document.getElementById("toggleCoordPinMaskBtn");
+      display.textContent = coordPinRevealed ? activeCoordinatorPin : "•".repeat(activeCoordinatorPin.length);
+      toggleBtn.textContent = coordPinRevealed ? "Hide" : "Show";
+      document.getElementById("coordPinMeta").textContent = `Source: ${coordinatorPinUpdatedAt}`;
+    }
+
+    async function loadCoordinatorConfig() {
+      if (!isAdmin) {
+        activeCoordinatorPin = EMBEDDED_AJEET_PIN;
+        coordinatorPinUpdatedAt = "Embedded in index.html";
+        renderCoordinatorAdminPanel();
+        return;
+      }
+      try {
+        const snap = await getDoc(coordConfigDocRef);
+        if (snap.exists() && snap.data().ajeetPin) {
+          activeCoordinatorPin = String(snap.data().ajeetPin);
+          coordinatorPinUpdatedAt = "Firestore synced (Admin updated)";
+        } else {
+          activeCoordinatorPin = EMBEDDED_AJEET_PIN;
+          coordinatorPinUpdatedAt = "Embedded in index.html";
+        }
+      } catch {
+        activeCoordinatorPin = EMBEDDED_AJEET_PIN;
+        coordinatorPinUpdatedAt = "Embedded in index.html";
+      }
+      renderCoordinatorAdminPanel();
+    }
+
+    function updatePinUI() {
+      const dot = document.getElementById("pinDot");
+      const title = document.getElementById("pinStatusTitle");
+      const sub = document.getElementById("pinStatusSub");
+      const btn = document.getElementById("pinActionBtn");
+
+      if (isAdmin) {
+        dot.className = "h-2.5 w-2.5 rounded-full bg-emerald-500 shrink-0";
+        title.textContent = "Admin Override Active";
+        sub.textContent = "Direct Add, Edit, Delete, CSV & Coords unlocked";
+        btn.textContent = "Coords";
+        btn.className = "px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-[11px] font-bold shrink-0";
+        return;
+      }
+
+      if (isCoordinatorPinUnlocked()) {
+        dot.className = "h-2.5 w-2.5 rounded-full bg-emerald-500 shrink-0";
+        title.textContent = "Coordinator PIN Unlocked";
+        sub.textContent = "Add Entry enabled for 30 mins";
+        btn.textContent = "Lock";
+        btn.className = "px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold shrink-0";
+      } else {
+        dot.className = "h-2.5 w-2.5 rounded-full bg-amber-400 shrink-0";
+        title.textContent = "Coordinator PIN Locked";
+        sub.textContent = "Enter Ajeet's passcode to add payments";
+        btn.textContent = "Unlock PIN";
+        btn.className = "px-3 py-1.5 rounded-xl bg-violet-600 text-white text-[11px] font-bold shrink-0";
+      }
+    }
+
+    const pinModal = document.getElementById("pinModal");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+    const resetPinBtn = document.getElementById("resetPinBtn");
+
+    function openPinModal(mode = "unlock", nextTab = null) {
+      pinMode = mode;
+      pendingTabAfterPin = nextTab;
+      pinInput.value = "";
+      pinError.classList.add("hidden");
+      document.getElementById("pinModalTitle").textContent = "Enter Coordinator PIN";
+      document.getElementById("pinModalDesc").textContent = "Enter Ajeet's embedded coordinator passcode to unlock Add Entry.";
+      document.getElementById("pinSubmitBtn").textContent = "Unlock Coordinator Mode";
+      resetPinBtn.classList.remove("hidden");
+      pinModal.classList.remove("hidden");
+      pinInput.focus();
+    }
+
+    document.getElementById("closePinModalBtn").addEventListener("click", () => {
+      pendingTabAfterPin = null;
+      pinModal.classList.add("hidden");
+    });
+
+    resetPinBtn.addEventListener("click", () => {
+      pinModal.classList.add("hidden");
+      if (isAdmin) {
+        switchTab("tabCoordinators", true);
+      } else {
+        openAdminModal();
+      }
+    });
+
+    document.getElementById("pinActionBtn").addEventListener("click", () => {
+      if (isAdmin) {
+        switchTab("tabCoordinators", true);
+        return;
+      }
+      if (isCoordinatorPinUnlocked()) {
+        localStorage.removeItem(PIN_UNLOCK_KEY);
+        updatePinUI();
+        showGreeting("PIN Locked", "Add Entry is now protected.");
+      } else {
+        openPinModal("unlock");
+      }
+    });
+
+    document.getElementById("pinForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const raw = pinInput.value.trim();
+      if (!/^[0-9]{4,6}$/.test(raw)) {
+        pinError.textContent = "Use 4 to 6 digits only.";
+        pinError.classList.remove("hidden");
+        return;
+      }
+      if (raw !== activeCoordinatorPin) {
+        pinError.textContent = "Incorrect coordinator passcode.";
+        pinError.classList.remove("hidden");
+        return;
+      }
+      localStorage.setItem(PIN_UNLOCK_KEY, String(Date.now() + PIN_TTL_MS));
+      pinModal.classList.add("hidden");
+      updatePinUI();
+      showGreeting("Coordinator Unlocked", "Ready to log DLT 2025 entries.");
+      if (pendingTabAfterPin) {
+        const t = pendingTabAfterPin;
+        pendingTabAfterPin = null;
+        switchTab(t, true);
+      }
+    });
+
+    document.getElementById("coordOpenAdminBtn").addEventListener("click", openAdminModal);
+    document.getElementById("toggleCoordPinMaskBtn").addEventListener("click", () => {
+      coordPinRevealed = !coordPinRevealed;
+      renderCoordinatorAdminPanel();
+    });
+    document.getElementById("copyCoordPinBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(activeCoordinatorPin);
+        showGreeting("Copied!", "Ajeet's coordinator passcode copied.");
+      } catch {}
+    });
+    document.getElementById("coordPinUpdateForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const nextPin = document.getElementById("newCoordPinInput").value.trim();
+      if (!/^[0-9]{4,6}$/.test(nextPin)) return;
+      const feedback = document.getElementById("coordSaveFeedback");
+      try {
+        await setDoc(coordConfigDocRef, {
+          ajeetPin: nextPin,
+          updatedBy: currentUser?.email || "Ak005official@gmail.com",
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        activeCoordinatorPin = nextPin;
+        coordinatorPinUpdatedAt = "Firestore synced (just now)";
+        coordPinRevealed = true;
+        renderCoordinatorAdminPanel();
+        document.getElementById("newCoordPinInput").value = "";
+        feedback.textContent = `Updated Ajeet's passcode to ${nextPin}.`;
+        feedback.classList.remove("hidden");
+      } catch (err) {
+        feedback.textContent = `Could not save to Firestore: ${err.message}`;
+        feedback.className = "text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2";
+        feedback.classList.remove("hidden");
+      }
+    });
+    document.getElementById("resetEmbeddedPinBtn").addEventListener("click", async () => {
+      if (!isAdmin) return;
+      const feedback = document.getElementById("coordSaveFeedback");
+      try {
+        await setDoc(coordConfigDocRef, {
+          ajeetPin: EMBEDDED_AJEET_PIN,
+          updatedBy: currentUser?.email || "Ak005official@gmail.com",
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        activeCoordinatorPin = EMBEDDED_AJEET_PIN;
+        coordinatorPinUpdatedAt = "Reset to embedded default";
+        coordPinRevealed = true;
+        renderCoordinatorAdminPanel();
+        feedback.textContent = `Reset to embedded default (${EMBEDDED_AJEET_PIN}).`;
+        feedback.classList.remove("hidden");
+      } catch (err) {
+        feedback.textContent = `Reset failed: ${err.message}`;
+        feedback.className = "text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2";
+        feedback.classList.remove("hidden");
+      }
+    });
+
     // Tab Navigation
-    const tabs = ["tabHome", "tabAdd", "tabBatch"];
-    function switchTab(tabId) {
+    const tabs = ["tabHome", "tabAdd", "tabBatch", "tabCoordinators"];
+    function switchTab(tabId, skipPinGuard = false) {
+      if (tabId === "tabAdd" && !isAdmin && !skipPinGuard) {
+        if (!isCoordinatorPinUnlocked()) {
+          openPinModal("unlock", "tabAdd");
+          return;
+        }
+      }
       tabs.forEach((id) => {
         document.getElementById(id).classList.toggle("hidden", id !== tabId);
       });
@@ -572,6 +929,9 @@
     document.getElementById("getStartedBtn").addEventListener("click", () => {
       sessionStorage.setItem("insignia_started", "1");
       getStartedScreen.classList.add("hidden");
+      if (!isAdmin && !isCoordinatorPinUnlocked()) {
+        openPinModal("unlock", "tabAdd");
+      }
     });
     document.getElementById("getStartedAdminBtn").addEventListener("click", () => {
       sessionStorage.setItem("insignia_started", "1");
@@ -611,8 +971,7 @@
       const amt = Number(entryAmount || 0);
       if (amt <= 0) return "Pending";
       const prevTotal = getPersonPaidTotal(name);
-      const combinedTotal = prevTotal + amt;
-      return combinedTotal >= FIXED_TARGET ? "Paid" : "Partial";
+      return prevTotal + amt >= FIXED_TARGET ? "Paid" : "Partial";
     }
 
     // Form Elements
@@ -638,7 +997,6 @@
       const amt = Number(amountInput.value || 0);
       const computed = computeStatusForEntry(name, amt);
       statusInput.value = computed;
-
       if (computed === "Paid") {
         liveStatusPreview.textContent = "Auto: Paid (₹1,400 settled)";
         liveStatusPreview.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
@@ -673,14 +1031,14 @@
       remainingDuePill.textContent = remaining > 0 ? `Remaining: ₹${remaining.toLocaleString("en-IN")}` : "Settled ✓";
 
       if (remaining > 0) {
-        shiftInfoDesc.textContent = `${name} has paid ₹${prevTotal.toLocaleString("en-IN")} of ₹1,400. Auto-fetching remaining ₹${remaining.toLocaleString("en-IN")} for this shift.`;
+        shiftInfoDesc.textContent = `${name} paid ₹${prevTotal.toLocaleString("en-IN")} of ₹1,400. Auto-fetching remaining ₹${remaining.toLocaleString("en-IN")}.`;
         amountInput.value = String(remaining);
         fillRemainingBtn.textContent = `Reset to Remaining (₹${remaining.toLocaleString("en-IN")})`;
         fillRemainingBtn.classList.remove("hidden");
         fullTargetChip.textContent = `Due ₹${remaining.toLocaleString("en-IN")}`;
         fullTargetChip.dataset.amt = String(remaining);
       } else {
-        shiftInfoDesc.textContent = `${name} has already completed ₹${prevTotal.toLocaleString("en-IN")} (₹1,400 target met).`;
+        shiftInfoDesc.textContent = `${name} completed ₹${prevTotal.toLocaleString("en-IN")} (₹1,400 target met).`;
         fillRemainingBtn.classList.add("hidden");
         fullTargetChip.textContent = "₹1,400";
         fullTargetChip.dataset.amt = String(FIXED_TARGET);
@@ -692,7 +1050,6 @@
       amountInput.value = String(currentRemainingDue);
       syncAmountAndStatusPreview();
     });
-
     amountInput.addEventListener("input", syncAmountAndStatusPreview);
 
     function lockBatchmate(name) {
@@ -782,7 +1139,7 @@
       });
     });
 
-    // Auth & UI Role Sync
+    // Auth & Role UI
     const headerSub = document.getElementById("headerSub");
     const headerName = document.getElementById("headerName");
     const roleChip = document.getElementById("roleChip");
@@ -820,6 +1177,8 @@
         homeExportLabel.textContent = "Admin CSV";
         authStatusText.textContent = "Live sync";
       }
+      updatePinUI();
+      renderCoordinatorAdminPanel();
       renderRecords();
       renderTracker();
     }
@@ -836,6 +1195,7 @@
       }
       currentUser = user;
       isAdmin = !user.isAnonymous && Boolean(user.email);
+      await loadCoordinatorConfig();
       updateRoleUI();
       startRealtimeListener();
     });
@@ -844,7 +1204,7 @@
       if (isAdmin) {
         await signOut(auth);
         await signInAnonymously(auth);
-        showGreeting("Signed out", "Switched back to Coordinator View (Add Only).");
+        showGreeting("Signed out", "Switched back to Coordinator View.");
       } else {
         openAdminModal();
       }
@@ -864,17 +1224,21 @@
         adminModal.classList.add("hidden");
         document.getElementById("adminLoginForm").reset();
         getStartedScreen.classList.add("hidden");
-        showGreeting("Welcome back, Akashu!", "Admin mode unlocked — Edit, Delete & CSV export are ready.");
+        showGreeting("Welcome back, Akashu!", "Admin mode unlocked — Edit, Delete & CSV ready.");
       } catch (err) {
         loginError.textContent = "Invalid Admin email or password.";
         loginError.classList.remove("hidden");
       }
     });
 
-    // Add Entry Submit (Enforces ₹1,400 Partial/Paid logic)
+    // Add Entry Submit
     document.getElementById("contributionForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) return;
+      if (!isCoordinatorPinUnlocked()) {
+        openPinModal(localStorage.getItem(PIN_STORAGE_KEY) ? "unlock" : "setup", "tabAdd");
+        return;
+      }
 
       const contributorName = lockedInput.value;
       if (!contributorName || !BATCHMATES.includes(contributorName)) {
@@ -1107,22 +1471,65 @@
       });
     }
 
-    // WhatsApp Share Summary
-    document.getElementById("shareSummaryBtn").addEventListener("click", async () => {
+    // WhatsApp Dues Digest Preview & Share
+    const waPreviewModal = document.getElementById("waPreviewModal");
+    const waPreviewText = document.getElementById("waPreviewText");
+
+    document.getElementById("shareSummaryBtn").addEventListener("click", () => {
       const totalCollected = allRecords
         .filter((r) => r.status === "Paid" || r.status === "Partial")
         .reduce((sum, r) => sum + Number(r.amount || 0), 0);
-      const settled = BATCHMATES.filter((n) => getPersonPaidTotal(n) >= FIXED_TARGET).length;
-      const partial = BATCHMATES.filter((n) => getPersonEntriesCount(n) > 0 && getPersonPaidTotal(n) < FIXED_TARGET).length;
-      const remaining = Math.max(0, FIXED_TARGET * BATCHMATES.length - totalCollected);
-      const text = `*Insignia — DLT 2025 Contribution Update (₹1,400 Fixed)*\nCollected: ₹${totalCollected.toLocaleString("en-IN")} / ₹84,000\nRemaining: ₹${remaining.toLocaleString("en-IN")}\nSettled: ${settled}/60 • Partial: ${partial}\nLive Portal: https://vrinda1906.github.io/Insignia/`;
+      const targetTotal = FIXED_TARGET * BATCHMATES.length;
+      const remainingTotal = Math.max(0, targetTotal - totalCollected);
 
+      const unpaidLines = [];
+      let settledCount = 0;
+      BATCHMATES.forEach((name, idx) => {
+        const paid = getPersonPaidTotal(name);
+        const rem = Math.max(0, FIXED_TARGET - paid);
+        if (rem === 0) {
+          settledCount += 1;
+        } else {
+          const roll = `DLT/${String(idx + 1).padStart(2, "0")}`;
+          unpaidLines.push(`• ${name} (${roll}) — Due ₹${rem.toLocaleString("en-IN")}`);
+        }
+      });
+
+      const digest = [
+        "*Insignia v3.0 — DLT 2025 Dues Update*",
+        `Total Collected: ₹${totalCollected.toLocaleString("en-IN")} / ₹${targetTotal.toLocaleString("en-IN")}`,
+        `Remaining Due: ₹${remainingTotal.toLocaleString("en-IN")}`,
+        `Settled: ${settledCount}/60 • Pending/Due: ${unpaidLines.length}`,
+        "",
+        unpaidLines.length ? "*Yet to Complete ₹1,400:*" : "*All 60 batchmates settled!*",
+        ...unpaidLines,
+        "",
+        "Portal: https://vrinda1906.github.io/Insignia/"
+      ].join("\n");
+
+      document.getElementById("waPreviewTitle").textContent = `Dues List (${unpaidLines.length} Due)`;
+      waPreviewText.value = digest;
+      waPreviewModal.classList.remove("hidden");
+    });
+
+    document.getElementById("closeWaPreviewBtn").addEventListener("click", () => {
+      waPreviewModal.classList.add("hidden");
+    });
+    document.getElementById("copyWaPreviewBtn").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(text);
-        showGreeting("Copied for WhatsApp!", "₹1,400 target summary is ready to paste.");
-      } catch {
-        prompt("Copy this summary:", text);
-      }
+        await navigator.clipboard.writeText(waPreviewText.value);
+        showGreeting("Copied!", "WhatsApp dues digest copied to clipboard.");
+      } catch {}
+    });
+    document.getElementById("openWaConfirmBtn").addEventListener("click", async () => {
+      const digest = waPreviewText.value;
+      try {
+        await navigator.clipboard.writeText(digest);
+      } catch {}
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(digest)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      waPreviewModal.classList.add("hidden");
+      showGreeting("WA Ready!", "Opened WhatsApp with your reviewed digest.");
     });
 
     // CSV Export (Admin Only)
@@ -1148,10 +1555,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "insignia-v2.1-contributions.csv";
+      a.download = "insignia-v3.0-contributions.csv";
       a.click();
       URL.revokeObjectURL(url);
     });
+
+    updatePinUI();
   </script>
 </body>
 </html>
