@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Insignia v2 — DLT 2025 Contribution Portal</title>
+  <title>Insignia v2.1 — DLT 2025 Contribution Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -47,7 +47,7 @@
         <span class="h-10 w-10 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center font-extrabold text-lg border border-white/30">I</span>
         <span class="font-bold text-lg tracking-tight">Insignia</span>
       </div>
-      <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 border border-white/25">DLT 2025</span>
+      <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 border border-white/25">₹1,400 Fixed</span>
     </div>
 
     <div class="w-full max-w-md my-8 space-y-6">
@@ -60,7 +60,7 @@
           Welcome, <span class="text-violet-200">Ajeet!</span>
         </h1>
         <p class="text-violet-100/90 text-sm leading-relaxed">
-          You are logged in with <strong class="text-white">Coordinator Access</strong> for the DLT 2025 batch. Log payments quickly, avoid duplicates, and keep every rupee synced live with Akashu.
+          You are logged in with <strong class="text-white">Coordinator Access</strong> for the DLT 2025 batch. Fixed fee is <strong class="text-white">₹1,400</strong>—underpayments auto-mark as <strong class="text-white">Partial</strong>, and 2nd installments auto-fill the remaining balance.
         </p>
       </div>
 
@@ -69,14 +69,14 @@
           <div class="h-10 w-10 rounded-2xl bg-white/20 flex items-center justify-center text-sm font-bold">01</div>
           <div>
             <p class="text-sm font-semibold">Coordinator Mode (Add Only)</p>
-            <p class="text-xs text-violet-100/80">You can view all 60 batchmates & add new payment entries.</p>
+            <p class="text-xs text-violet-100/80">View all 60 batchmates & add payment entries with zero typos.</p>
           </div>
         </div>
         <div class="flex items-center gap-3">
           <div class="h-10 w-10 rounded-2xl bg-white/20 flex items-center justify-center text-sm font-bold">02</div>
           <div>
-            <p class="text-sm font-semibold">Duplicate Guard & Batch Lock</p>
-            <p class="text-xs text-violet-100/80">Names lock to the official DLT/01–DLT/60 list to stop typos.</p>
+            <p class="text-sm font-semibold">Smart ₹1,400 Partial & 2nd Shift</p>
+            <p class="text-xs text-violet-100/80">Less than ₹1,400 becomes Partial; 2nd shift auto-fetches remaining dues.</p>
           </div>
         </div>
         <div class="flex items-center gap-3">
@@ -137,7 +137,7 @@
         <div class="absolute -left-6 -bottom-10 h-28 w-28 rounded-full bg-white/10"></div>
         <div class="relative z-10 space-y-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-violet-100">Total Collected • Insignia 2K27</span>
+            <span class="text-xs font-medium text-violet-100">Total Collected • Target ₹84,000 (₹1,400 × 60)</span>
             <span id="syncDot" class="inline-flex items-center gap-1.5 text-[11px] bg-white/15 px-2.5 py-1 rounded-full">
               <span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
               Live
@@ -145,12 +145,12 @@
           </div>
           <div>
             <p id="totalCollected" class="text-4xl font-extrabold tracking-tight">₹0</p>
-            <p id="collectedMeta" class="text-xs text-violet-100/85 mt-1">0 entries logged across 60 batchmates</p>
+            <p id="collectedMeta" class="text-xs text-violet-100/85 mt-1">0 entries • 0/60 settled (₹1,400) • ₹84,000 remaining</p>
           </div>
           <!-- Progress bar -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-[11px] font-medium text-violet-100">
-              <span>Batch Coverage</span>
+              <span>Collection Progress</span>
               <span id="coveragePct">0%</span>
             </div>
             <div class="h-2 w-full bg-white/20 rounded-full overflow-hidden">
@@ -164,11 +164,11 @@
       <section class="grid grid-cols-3 gap-3">
         <div class="soft-card rounded-2xl p-3.5 text-center">
           <p id="paidCount" class="text-xl font-extrabold text-emerald-600">0</p>
-          <p class="text-[11px] font-medium text-slate-500 mt-0.5">Paid</p>
+          <p class="text-[11px] font-medium text-slate-500 mt-0.5">Settled (₹1.4k)</p>
         </div>
         <div class="soft-card rounded-2xl p-3.5 text-center">
-          <p id="pendingCount" class="text-xl font-extrabold text-amber-500">0</p>
-          <p class="text-[11px] font-medium text-slate-500 mt-0.5">Pending/Partial</p>
+          <p id="partialCount" class="text-xl font-extrabold text-amber-500">0</p>
+          <p class="text-[11px] font-medium text-slate-500 mt-0.5">Partial</p>
         </div>
         <div class="soft-card rounded-2xl p-3.5 text-center">
           <p id="missingCount" class="text-xl font-extrabold text-violet-600">60</p>
@@ -217,12 +217,17 @@
       </section>
     </main>
 
-    <!-- ========== TAB 2: ADD ENTRY (LOCKED SELECTOR) ========== -->
+    <!-- ========== TAB 2: ADD ENTRY (LOCKED SELECTOR + SMART ₹1,400) ========== -->
     <main id="tabAdd" class="hidden space-y-4">
       <section class="soft-card rounded-3xl p-5 space-y-4">
-        <div>
-          <h2 class="text-lg font-extrabold text-slate-900">Add Payment Entry</h2>
-          <p class="text-xs text-slate-500">Select an exact DLT 2025 batchmate to prevent typos & duplicates.</p>
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Add Payment Entry</h2>
+            <p class="text-xs text-slate-500">Fixed target: <strong class="text-violet-700">₹1,400</strong> per batchmate.</p>
+          </div>
+          <span id="shiftBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-violet-100 text-violet-700 shrink-0">
+            Shift 1
+          </span>
         </div>
 
         <form id="contributionForm" class="space-y-4">
@@ -247,21 +252,32 @@
             <p id="lockWarning" class="hidden text-[11px] font-medium text-rose-600">Please tap a batchmate from the dropdown list to lock your selection.</p>
           </div>
 
-          <!-- Duplicate Guardrail Banner -->
-          <div id="duplicateWarning" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800 space-y-1">
-            <p class="font-bold">Already logged!</p>
-            <p id="duplicateDetails">This batchmate already has an entry. Double-check before adding another.</p>
+          <!-- Smart Previous Payment / 2nd Shift Box -->
+          <div id="shiftInfoBox" class="hidden rounded-2xl bg-violet-50 border border-violet-200 p-3.5 text-xs text-violet-900 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span id="shiftInfoTitle" class="font-bold">Previous Payments Found</span>
+              <span id="remainingDuePill" class="px-2 py-0.5 rounded-full bg-violet-700 text-white font-bold text-[10px]">Remaining: ₹0</span>
+            </div>
+            <p id="shiftInfoDesc" class="text-[11px] text-violet-800"></p>
+            <button id="fillRemainingBtn" type="button" class="hidden mt-1 px-3 py-1.5 rounded-xl bg-violet-700 text-white font-bold text-[11px] active:scale-95 transition">
+              Use Remaining Balance
+            </button>
           </div>
 
           <!-- Amount + Quick Chips -->
           <div class="space-y-2">
-            <label for="amountInput" class="block text-xs font-semibold text-slate-700">Amount (₹)</label>
-            <input id="amountInput" type="number" min="0" step="1" required placeholder="500" class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-3 text-lg font-bold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-violet-500" />
+            <div class="flex items-center justify-between">
+              <label for="amountInput" class="text-xs font-semibold text-slate-700">Amount (₹)</label>
+              <span id="liveStatusPreview" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                Status: Pending
+              </span>
+            </div>
+            <input id="amountInput" type="number" min="0" step="1" required placeholder="1400" class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-3 text-lg font-bold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-violet-500" />
             <div class="grid grid-cols-4 gap-2">
-              <button type="button" data-amt="200" class="amt-chip py-2 rounded-xl text-xs font-bold bg-violet-50 text-violet-700 hover:bg-violet-100">₹200</button>
               <button type="button" data-amt="500" class="amt-chip py-2 rounded-xl text-xs font-bold bg-violet-50 text-violet-700 hover:bg-violet-100">₹500</button>
-              <button type="button" data-amt="800" class="amt-chip py-2 rounded-xl text-xs font-bold bg-violet-50 text-violet-700 hover:bg-violet-100">₹800</button>
-              <button type="button" data-amt="1000" class="amt-chip py-2 rounded-xl text-xs font-bold bg-violet-50 text-violet-700 hover:bg-violet-100">₹1000</button>
+              <button type="button" data-amt="700" class="amt-chip py-2 rounded-xl text-xs font-bold bg-violet-50 text-violet-700 hover:bg-violet-100">₹700</button>
+              <button type="button" data-amt="1000" class="amt-chip py-2 rounded-xl text-xs font-bold bg-violet-50 text-violet-700 hover:bg-violet-100">₹1,000</button>
+              <button type="button" id="fullTargetChip" data-amt="1400" class="amt-chip py-2 rounded-xl text-xs font-bold bg-violet-600 text-white hover:bg-violet-700">₹1,400</button>
             </div>
           </div>
 
@@ -275,11 +291,11 @@
               </select>
             </div>
             <div>
-              <label for="statusInput" class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+              <label for="statusInput" class="block text-xs font-semibold text-slate-700 mb-1">Status (Auto-enforced)</label>
               <select id="statusInput" class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-3 py-3 text-sm text-slate-800 focus:outline-none focus:border-violet-500">
-                <option value="Paid">Paid</option>
-                <option value="Partial">Partial</option>
-                <option value="Pending">Pending</option>
+                <option value="Paid">Paid (₹1,400 total)</option>
+                <option value="Partial">Partial (&lt; ₹1,400)</option>
+                <option value="Pending">Pending (₹0)</option>
               </select>
             </div>
           </div>
@@ -302,13 +318,13 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-base font-extrabold text-slate-900">60-Student Tracker</h2>
-            <p id="trackerSubtitle" class="text-xs text-slate-500">Showing all 60 DLT 2025 batchmates</p>
+            <p id="trackerSubtitle" class="text-xs text-slate-500">Target ₹1,400 each • Showing all 60</p>
           </div>
           <select id="trackerFilter" class="rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700">
             <option value="ALL">All (60)</option>
             <option value="MISSING">Not Logged</option>
-            <option value="PAID">Paid</option>
-            <option value="OTHER">Pending/Partial</option>
+            <option value="PARTIAL">Partial / Due</option>
+            <option value="PAID">Settled (₹1,400)</option>
           </select>
         </div>
         <div id="trackerList" class="divide-y divide-slate-100 max-h-[60vh] overflow-y-auto no-scrollbar"></div>
@@ -496,6 +512,7 @@
       "Priyanshi Verma",
       "Shivani Devi"
 ];
+    const FIXED_TARGET = 1400;
 
     const firebaseConfig = {
       apiKey: "AIzaSyBRpZjOh0_CL7Xnt2e_jiVQ524LUCqsKQM",
@@ -516,8 +533,8 @@
     let allRecords = [];
     let unsubscribeRecords = null;
     let greetingTimer = null;
+    let currentRemainingDue = FIXED_TARGET;
 
-    // Safe HTML escaping
     function esc(value) {
       return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
         "&": "&amp;",
@@ -578,26 +595,105 @@
       greetingBanner.classList.add("hidden");
     });
 
-    // Locked Batchmate Selector + Duplicate Guard
+    // Smart ₹1,400 Helpers
+    function getPersonPaidTotal(name) {
+      return allRecords
+        .filter((r) => String(r.contributorName || "").toLowerCase() === String(name || "").toLowerCase())
+        .filter((r) => r.status === "Paid" || r.status === "Partial")
+        .reduce((sum, r) => sum + Number(r.amount || 0), 0);
+    }
+
+    function getPersonEntriesCount(name) {
+      return allRecords.filter((r) => String(r.contributorName || "").toLowerCase() === String(name || "").toLowerCase()).length;
+    }
+
+    function computeStatusForEntry(name, entryAmount) {
+      const amt = Number(entryAmount || 0);
+      if (amt <= 0) return "Pending";
+      const prevTotal = getPersonPaidTotal(name);
+      const combinedTotal = prevTotal + amt;
+      return combinedTotal >= FIXED_TARGET ? "Paid" : "Partial";
+    }
+
+    // Form Elements
     const contributorSearch = document.getElementById("contributorSearch");
     const lockedInput = document.getElementById("lockedBatchmateName");
     const autocompleteList = document.getElementById("autocompleteList");
     const selectedRollBadge = document.getElementById("selectedRollBadge");
     const clearSelectionBtn = document.getElementById("clearSelectionBtn");
     const lockWarning = document.getElementById("lockWarning");
-    const duplicateWarning = document.getElementById("duplicateWarning");
-    const duplicateDetails = document.getElementById("duplicateDetails");
+    const shiftBadge = document.getElementById("shiftBadge");
+    const shiftInfoBox = document.getElementById("shiftInfoBox");
+    const shiftInfoTitle = document.getElementById("shiftInfoTitle");
+    const remainingDuePill = document.getElementById("remainingDuePill");
+    const shiftInfoDesc = document.getElementById("shiftInfoDesc");
+    const fillRemainingBtn = document.getElementById("fillRemainingBtn");
+    const amountInput = document.getElementById("amountInput");
+    const statusInput = document.getElementById("statusInput");
+    const liveStatusPreview = document.getElementById("liveStatusPreview");
+    const fullTargetChip = document.getElementById("fullTargetChip");
 
-    function checkDuplicate(name) {
-      const existing = allRecords.filter((r) => String(r.contributorName || "").toLowerCase() === name.toLowerCase());
-      if (existing.length > 0) {
-        const totalSoFar = existing.reduce((s, r) => s + Number(r.amount || 0), 0);
-        duplicateDetails.textContent = `${name} already has ${existing.length} entry/entries totaling ₹${totalSoFar.toLocaleString("en-IN")}. Only continue if this is a new installment.`;
-        duplicateWarning.classList.remove("hidden");
+    function syncAmountAndStatusPreview() {
+      const name = lockedInput.value;
+      const amt = Number(amountInput.value || 0);
+      const computed = computeStatusForEntry(name, amt);
+      statusInput.value = computed;
+
+      if (computed === "Paid") {
+        liveStatusPreview.textContent = "Auto: Paid (₹1,400 settled)";
+        liveStatusPreview.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
+      } else if (computed === "Partial") {
+        liveStatusPreview.textContent = "Auto: Partial (< ₹1,400)";
+        liveStatusPreview.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700";
       } else {
-        duplicateWarning.classList.add("hidden");
+        liveStatusPreview.textContent = "Auto: Pending";
+        liveStatusPreview.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600";
       }
     }
+
+    function applyPersonShiftState(name) {
+      const count = getPersonEntriesCount(name);
+      const prevTotal = getPersonPaidTotal(name);
+      const remaining = Math.max(0, FIXED_TARGET - prevTotal);
+      currentRemainingDue = remaining;
+
+      if (count === 0) {
+        shiftBadge.textContent = "Shift 1";
+        shiftBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-violet-100 text-violet-700 shrink-0";
+        shiftInfoBox.classList.add("hidden");
+        fullTargetChip.textContent = "₹1,400";
+        fullTargetChip.dataset.amt = String(FIXED_TARGET);
+        return;
+      }
+
+      shiftBadge.textContent = `Shift ${count + 1}`;
+      shiftBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 shrink-0";
+      shiftInfoBox.classList.remove("hidden");
+      shiftInfoTitle.textContent = `${count} Previous Shift${count > 1 ? "s" : ""} Found`;
+      remainingDuePill.textContent = remaining > 0 ? `Remaining: ₹${remaining.toLocaleString("en-IN")}` : "Settled ✓";
+
+      if (remaining > 0) {
+        shiftInfoDesc.textContent = `${name} has paid ₹${prevTotal.toLocaleString("en-IN")} of ₹1,400. Auto-fetching remaining ₹${remaining.toLocaleString("en-IN")} for this shift.`;
+        amountInput.value = String(remaining);
+        fillRemainingBtn.textContent = `Reset to Remaining (₹${remaining.toLocaleString("en-IN")})`;
+        fillRemainingBtn.classList.remove("hidden");
+        fullTargetChip.textContent = `Due ₹${remaining.toLocaleString("en-IN")}`;
+        fullTargetChip.dataset.amt = String(remaining);
+      } else {
+        shiftInfoDesc.textContent = `${name} has already completed ₹${prevTotal.toLocaleString("en-IN")} (₹1,400 target met).`;
+        fillRemainingBtn.classList.add("hidden");
+        fullTargetChip.textContent = "₹1,400";
+        fullTargetChip.dataset.amt = String(FIXED_TARGET);
+      }
+      syncAmountAndStatusPreview();
+    }
+
+    fillRemainingBtn.addEventListener("click", () => {
+      amountInput.value = String(currentRemainingDue);
+      syncAmountAndStatusPreview();
+    });
+
+    amountInput.addEventListener("input", syncAmountAndStatusPreview);
 
     function lockBatchmate(name) {
       const idx = BATCHMATES.indexOf(name);
@@ -611,7 +707,7 @@
       clearSelectionBtn.classList.remove("hidden");
       autocompleteList.classList.add("hidden");
       lockWarning.classList.add("hidden");
-      checkDuplicate(name);
+      applyPersonShiftState(name);
     }
 
     function clearLockedBatchmate() {
@@ -621,7 +717,12 @@
       contributorSearch.classList.remove("bg-violet-50", "border-violet-400", "font-semibold");
       selectedRollBadge.classList.add("hidden");
       clearSelectionBtn.classList.add("hidden");
-      duplicateWarning.classList.add("hidden");
+      shiftInfoBox.classList.add("hidden");
+      shiftBadge.textContent = "Shift 1";
+      shiftBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-violet-100 text-violet-700 shrink-0";
+      fullTargetChip.textContent = "₹1,400";
+      fullTargetChip.dataset.amt = String(FIXED_TARGET);
+      syncAmountAndStatusPreview();
     }
 
     clearSelectionBtn.addEventListener("click", () => {
@@ -644,9 +745,15 @@
 
       autocompleteList.innerHTML = matches.slice(0, 15).map((name) => {
         const roll = `DLT/${String(BATCHMATES.indexOf(name) + 1).padStart(2, "0")}`;
-        const already = allRecords.some((r) => String(r.contributorName || "").toLowerCase() === name.toLowerCase());
+        const paidTotal = getPersonPaidTotal(name);
+        const rem = Math.max(0, FIXED_TARGET - paidTotal);
+        const tag = paidTotal === 0
+          ? ""
+          : rem > 0
+            ? `<span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded ml-1">Due ₹${rem}</span>`
+            : `<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded ml-1">Paid</span>`;
         return `<button type="button" data-pick="${esc(name)}" class="w-full text-left px-3.5 py-2.5 text-sm hover:bg-violet-50 flex items-center justify-between border-b border-slate-50 last:border-0">
-          <span class="font-medium text-slate-800">${esc(name)} ${already ? '<span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded ml-1">Logged</span>' : ""}</span>
+          <span class="font-medium text-slate-800">${esc(name)} ${tag}</span>
           <span class="text-xs font-semibold text-slate-400">${roll}</span>
         </button>`;
       }).join("");
@@ -668,10 +775,10 @@
       }
     });
 
-    // Amount quick chips
     document.querySelectorAll(".amt-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
-        document.getElementById("amountInput").value = chip.dataset.amt;
+        amountInput.value = chip.dataset.amt;
+        syncAmountAndStatusPreview();
       });
     });
 
@@ -764,7 +871,7 @@
       }
     });
 
-    // Add Entry Submit
+    // Add Entry Submit (Enforces ₹1,400 Partial/Paid logic)
     document.getElementById("contributionForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) return;
@@ -776,15 +883,18 @@
         return;
       }
 
-      const amount = Number(document.getElementById("amountInput").value || 0);
+      const amount = Number(amountInput.value || 0);
+      const shiftNumber = getPersonEntriesCount(contributorName) + 1;
+      const status = computeStatusForEntry(contributorName, amount);
       const mode = document.getElementById("modeInput").value;
-      const status = document.getElementById("statusInput").value;
       const notes = document.getElementById("notesInput").value.trim();
 
       try {
         await addDoc(contributionsRef, {
           contributorName,
           amount,
+          shift: shiftNumber,
+          targetAmount: FIXED_TARGET,
           mode,
           status,
           notes,
@@ -793,7 +903,7 @@
         });
         e.target.reset();
         clearLockedBatchmate();
-        showGreeting("Entry Saved!", `${contributorName} • ₹${amount.toLocaleString("en-IN")} (${status})`);
+        showGreeting(`Shift ${shiftNumber} Saved!`, `${contributorName} • ₹${amount.toLocaleString("en-IN")} (${status})`);
         switchTab("tabHome");
       } catch (err) {
         alert("Failed to save entry: " + err.message);
@@ -809,6 +919,7 @@
         updateStats();
         renderRecords();
         renderTracker();
+        if (lockedInput.value) applyPersonShiftState(lockedInput.value);
       }, (err) => {
         console.error(err);
         document.getElementById("recordsList").innerHTML =
@@ -820,20 +931,30 @@
       const totalCollected = allRecords
         .filter((r) => r.status === "Paid" || r.status === "Partial")
         .reduce((sum, r) => sum + Number(r.amount || 0), 0);
-      const paid = allRecords.filter((r) => r.status === "Paid").length;
-      const pending = allRecords.filter((r) => r.status !== "Paid").length;
-      const loggedNames = new Set(allRecords.map((r) => String(r.contributorName || "").toLowerCase()));
-      const covered = BATCHMATES.filter((n) => loggedNames.has(n.toLowerCase())).length;
-      const missing = Math.max(0, BATCHMATES.length - covered);
-      const pct = Math.round((covered / BATCHMATES.length) * 100);
+
+      let settledCount = 0;
+      let partialCount = 0;
+      let missingCount = 0;
+
+      BATCHMATES.forEach((name) => {
+        const paid = getPersonPaidTotal(name);
+        const count = getPersonEntriesCount(name);
+        if (count === 0) missingCount += 1;
+        else if (paid >= FIXED_TARGET) settledCount += 1;
+        else partialCount += 1;
+      });
+
+      const targetTotal = FIXED_TARGET * BATCHMATES.length;
+      const remainingTotal = Math.max(0, targetTotal - totalCollected);
+      const pct = Math.min(100, Math.round((totalCollected / targetTotal) * 100));
 
       document.getElementById("totalCollected").textContent = `₹${totalCollected.toLocaleString("en-IN")}`;
-      document.getElementById("collectedMeta").textContent = `${allRecords.length} entries • ${covered}/60 batchmates logged`;
+      document.getElementById("collectedMeta").textContent = `${settledCount}/60 settled • ₹${remainingTotal.toLocaleString("en-IN")} remaining`;
       document.getElementById("coveragePct").textContent = `${pct}%`;
       document.getElementById("coverageBar").style.width = `${pct}%`;
-      document.getElementById("paidCount").textContent = String(paid);
-      document.getElementById("pendingCount").textContent = String(pending);
-      document.getElementById("missingCount").textContent = String(missing);
+      document.getElementById("paidCount").textContent = String(settledCount);
+      document.getElementById("partialCount").textContent = String(partialCount);
+      document.getElementById("missingCount").textContent = String(missingCount);
     }
 
     const searchInput = document.getElementById("searchInput");
@@ -864,8 +985,9 @@
         const badgeStyle = r.status === "Paid"
           ? "bg-emerald-50 text-emerald-700"
           : r.status === "Partial"
-            ? "bg-violet-50 text-violet-700"
-            : "bg-amber-50 text-amber-700";
+            ? "bg-amber-50 text-amber-700"
+            : "bg-slate-100 text-slate-600";
+        const shiftTag = r.shift ? `Shift ${r.shift} • ` : "";
 
         const adminBtns = isAdmin ? `
           <div class="flex items-center gap-1.5 mt-2">
@@ -880,7 +1002,7 @@
             </div>
             <div class="min-w-0">
               <p class="text-sm font-bold text-slate-900 truncate">${esc(r.contributorName || "Unknown")}</p>
-              <p class="text-[11px] text-slate-500 truncate">${esc(r.mode || "")} • ${esc(r.notes || "No remarks")}</p>
+              <p class="text-[11px] text-slate-500 truncate">${shiftTag}${esc(r.mode || "")} • ${esc(r.notes || "No remarks")}</p>
               <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeStyle}">${esc(r.status || "")}</span>
               ${adminBtns}
             </div>
@@ -953,25 +1075,25 @@
       const mode = trackerFilter.value;
 
       const items = BATCHMATES.map((name, idx) => {
-        const recs = allRecords.filter((r) => String(r.contributorName || "").toLowerCase() === name.toLowerCase());
-        const total = recs.reduce((s, r) => s + Number(r.amount || 0), 0);
-        const hasPaid = recs.some((r) => r.status === "Paid");
-        const state = recs.length === 0 ? "MISSING" : hasPaid ? "PAID" : "OTHER";
-        return { name, roll: `DLT/${String(idx + 1).padStart(2, "0")}`, total, state, count: recs.length };
+        const count = getPersonEntriesCount(name);
+        const total = getPersonPaidTotal(name);
+        const remaining = Math.max(0, FIXED_TARGET - total);
+        const state = count === 0 ? "MISSING" : total >= FIXED_TARGET ? "PAID" : "PARTIAL";
+        return { name, roll: `DLT/${String(idx + 1).padStart(2, "0")}`, total, remaining, state, count };
       }).filter((item) => mode === "ALL" || item.state === mode);
 
-      document.getElementById("trackerSubtitle").textContent = `Showing ${items.length} of 60 DLT 2025 batchmates`;
+      document.getElementById("trackerSubtitle").textContent = `Target ₹1,400 each • Showing ${items.length} of 60`;
 
       list.innerHTML = items.map((item) => {
         const pill = item.state === "PAID"
           ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Paid ₹${item.total.toLocaleString("en-IN")}</span>`
-          : item.state === "OTHER"
-            ? `<span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">₹${item.total.toLocaleString("en-IN")}</span>`
-            : `<button type="button" data-quickadd="${esc(item.name)}" class="text-[11px] font-bold text-violet-700 bg-violet-50 px-2.5 py-1 rounded-full">+ Log</button>`;
+          : item.state === "PARTIAL"
+            ? `<button type="button" data-quickadd="${esc(item.name)}" class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">Due ₹${item.remaining.toLocaleString("en-IN")} +</button>`
+            : `<button type="button" data-quickadd="${esc(item.name)}" class="text-[11px] font-bold text-violet-700 bg-violet-50 px-2.5 py-1 rounded-full">+ Log ₹1,400</button>`;
         return `<div class="py-2.5 flex items-center justify-between">
           <div>
             <p class="text-sm font-semibold text-slate-800">${esc(item.name)}</p>
-            <p class="text-[11px] text-slate-400">${item.roll}</p>
+            <p class="text-[11px] text-slate-400">${item.roll}${item.count > 0 ? ` • ${item.count} shift${item.count > 1 ? "s" : ""} (₹${item.total})` : ""}</p>
           </div>
           ${pill}
         </div>`;
@@ -990,14 +1112,14 @@
       const totalCollected = allRecords
         .filter((r) => r.status === "Paid" || r.status === "Partial")
         .reduce((sum, r) => sum + Number(r.amount || 0), 0);
-      const paid = allRecords.filter((r) => r.status === "Paid").length;
-      const loggedNames = new Set(allRecords.map((r) => String(r.contributorName || "").toLowerCase()));
-      const covered = BATCHMATES.filter((n) => loggedNames.has(n.toLowerCase())).length;
-      const text = `*Insignia — DLT 2025 Contribution Update*\nTotal Collected: ₹${totalCollected.toLocaleString("en-IN")}\nBatchmates Logged: ${covered}/60\nPaid Entries: ${paid}\nLive Portal: https://vrinda1906.github.io/Insignia/`;
+      const settled = BATCHMATES.filter((n) => getPersonPaidTotal(n) >= FIXED_TARGET).length;
+      const partial = BATCHMATES.filter((n) => getPersonEntriesCount(n) > 0 && getPersonPaidTotal(n) < FIXED_TARGET).length;
+      const remaining = Math.max(0, FIXED_TARGET * BATCHMATES.length - totalCollected);
+      const text = `*Insignia — DLT 2025 Contribution Update (₹1,400 Fixed)*\nCollected: ₹${totalCollected.toLocaleString("en-IN")} / ₹84,000\nRemaining: ₹${remaining.toLocaleString("en-IN")}\nSettled: ${settled}/60 • Partial: ${partial}\nLive Portal: https://vrinda1906.github.io/Insignia/`;
 
       try {
         await navigator.clipboard.writeText(text);
-        showGreeting("Copied for WhatsApp!", "Summary text is ready to paste.");
+        showGreeting("Copied for WhatsApp!", "₹1,400 target summary is ready to paste.");
       } catch {
         prompt("Copy this summary:", text);
       }
@@ -1009,9 +1131,10 @@
         openAdminModal();
         return;
       }
-      const headers = ["Contributor", "Amount", "Mode", "Status", "Notes", "Added By"];
+      const headers = ["Contributor", "Shift", "Amount", "Mode", "Status", "Notes", "Added By"];
       const rows = allRecords.map((r) => [
         r.contributorName || "",
+        r.shift || 1,
         r.amount || 0,
         r.mode || "",
         r.status || "",
@@ -1025,7 +1148,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "insignia-v2-contributions.csv";
+      a.download = "insignia-v2.1-contributions.csv";
       a.click();
       URL.revokeObjectURL(url);
     });
