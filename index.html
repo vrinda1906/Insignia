@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Insignia v3.0 — DLT 2025 Contribution Portal</title>
+  <title>Insignia v4.0 — DLT 2025 Contribution Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -47,7 +47,7 @@
     <div class="w-full max-w-md flex items-center justify-between pt-2">
       <div class="flex items-center gap-2.5">
         <span class="h-10 w-10 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center font-extrabold text-lg border border-white/30">I</span>
-        <span class="font-bold text-lg tracking-tight">Insignia v3.0</span>
+        <span class="font-bold text-lg tracking-tight">Insignia v4.0</span>
       </div>
       <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 border border-white/25">₹1,400 Fixed</span>
     </div>
@@ -56,13 +56,13 @@
       <div class="space-y-3">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-medium">
           <span class="h-2 w-2 rounded-full bg-emerald-300 animate-pulse"></span>
-          Coordinator Passcode Protected
+          Firebase Auth Coordinator
         </div>
         <h1 class="text-4xl font-extrabold leading-tight tracking-tight">
-          Welcome, <span class="text-violet-200">Ajeet!</span>
+          Welcome, <span id="welcomeCoordName" class="text-violet-200">Ajeet!</span>
         </h1>
         <p class="text-violet-100/90 text-sm leading-relaxed">
-          You are set up for <strong class="text-white">Coordinator Access</strong> on the DLT 2025 batch portal. A quick 4-digit passcode stops random link visitors from logging entries—without needing full Admin sign-in.
+          You are set up for <strong class="text-white">Coordinator Access</strong> on the DLT 2025 batch portal. Your coordinator email is prefilled—just enter your access code to log entries.
         </p>
       </div>
 
@@ -70,8 +70,8 @@
         <div class="flex items-center gap-3">
           <div class="h-10 w-10 rounded-2xl bg-white/20 flex items-center justify-center text-sm font-bold">01</div>
           <div>
-            <p class="text-sm font-semibold">Coordinator Passcode Lock</p>
-            <p class="text-xs text-violet-100/80">4-digit PIN guards Add Entry & locks automatically after 30 mins or logout.</p>
+            <p class="text-sm font-semibold">Dedicated Coordinator Sign-In</p>
+            <p class="text-xs text-violet-100/80">Prefilled email + password sign-in via Firebase Auth. No Admin access granted.</p>
           </div>
         </div>
         <div class="flex items-center gap-3">
@@ -349,60 +349,46 @@
         <div class="flex items-start justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">Coordinators</h2>
-            <p class="text-xs text-slate-500">View and update Ajeet's entry passcode for Add Entry.</p>
+            <p class="text-xs text-slate-500">Set coordinator name &amp; prefilled Firebase Auth email (no password stored here).</p>
           </div>
           <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 shrink-0">Admin Only</span>
         </div>
 
         <div id="coordAdminLockedNotice" class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 space-y-2">
           <p class="font-bold">Admin Sign In Required</p>
-          <p>Sign in with <code class="font-semibold">Ak005official@gmail.com</code> to view or change Ajeet's passcode.</p>
+          <p>Sign in with <code class="font-semibold">Ak005official@gmail.com</code> to edit coordinator details.</p>
           <button id="coordOpenAdminBtn" type="button" class="px-3.5 py-2 rounded-xl bg-violet-700 text-white font-bold text-xs">
             Sign In as Admin
           </button>
         </div>
 
         <div id="coordAdminPanel" class="hidden space-y-4">
-          <div class="rounded-2xl bg-violet-50 border border-violet-200 p-4 space-y-2">
+          <div class="rounded-2xl bg-violet-50 border border-violet-200 p-4 space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-violet-900">Ajeet Kumar Rastogi</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-700 text-white">DLT/03</span>
+              <span id="coordDisplayName" class="text-sm font-extrabold text-violet-950">Ajeet</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-700 text-white">Active Coordinator</span>
             </div>
-            <div class="flex items-center justify-between gap-2 pt-1">
-              <div>
-                <p class="text-[11px] text-violet-700">Current Active Passcode</p>
-                <p id="coordCurrentPinDisplay" class="text-2xl font-extrabold tracking-[0.25em] text-slate-900">••••</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <button id="toggleCoordPinMaskBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-violet-200 text-xs font-bold text-violet-700">
-                  Show
-                </button>
-                <button id="copyCoordPinBtn" type="button" class="px-3 py-1.5 rounded-xl bg-violet-700 text-white text-xs font-bold">
-                  Copy
-                </button>
-              </div>
-            </div>
-            <p id="coordPinMeta" class="text-[10px] text-violet-700/80">Source: Embedded default</p>
+            <p id="coordDisplayEmail" class="text-xs font-mono text-violet-800 break-all">ajeet@insignia.local</p>
+            <p id="coordPinMeta" class="text-[10px] text-violet-700/80">Source: Default config</p>
           </div>
 
-          <form id="coordPinUpdateForm" class="space-y-3">
+          <form id="coordConfigForm" class="space-y-3">
             <div>
-              <label for="newCoordPinInput" class="block text-xs font-semibold text-slate-700 mb-1">Update Ajeet's Passcode (4–6 digits)</label>
-              <input id="newCoordPinInput" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" required placeholder="e.g. 4829" class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-3 text-base font-bold tracking-[0.25em] text-slate-900 focus:outline-none focus:border-violet-500" />
+              <label for="newCoordNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Coordinator Display Name</label>
+              <input id="newCoordNameInput" type="text" required placeholder="e.g. Ajeet" class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-violet-500" />
             </div>
-            <div class="flex gap-2">
-              <button type="submit" class="flex-1 py-3 rounded-2xl purple-card text-white font-bold text-xs active:scale-[0.98] transition">
-                Save New Passcode
-              </button>
-              <button id="resetEmbeddedPinBtn" type="button" class="px-4 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-xs">
-                Reset Default
-              </button>
+            <div>
+              <label for="newCoordEmailInput" class="block text-xs font-semibold text-slate-700 mb-1">Prefilled Dummy Email (Firebase Auth User)</label>
+              <input id="newCoordEmailInput" type="email" required placeholder="e.g. ajeet@insignia.local" class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-3 text-sm font-mono text-slate-900 focus:outline-none focus:border-violet-500" />
             </div>
+            <button type="submit" class="w-full py-3 rounded-2xl purple-card text-white font-bold text-xs active:scale-[0.98] transition">
+              Save Coordinator Config
+            </button>
             <p id="coordSaveFeedback" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2"></p>
           </form>
 
           <p class="text-[11px] text-slate-500 leading-relaxed">
-            <strong>Security note:</strong> Because GitHub Pages is a static frontend, any value embedded in <code class="font-mono">index.html</code> can be inspected in browser source. Storing overrides in Firestore (<code class="font-mono">config/coordinators</code>) lets you rotate Ajeet's PIN remotely; for strict server-side auth, use Firebase Auth / Cloud Functions.
+            <strong>Password management:</strong> Passwords are never saved in Firestore or <code class="font-mono">index.html</code>. To create a coordinator or reset their passcode, open <strong>Firebase Console &rarr; Authentication &rarr; Users</strong> (min 6 characters).
           </p>
         </div>
       </section>
@@ -440,20 +426,24 @@
     <div class="w-full max-w-sm bg-white rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl">
       <div class="purple-card px-6 py-5 text-white flex items-center justify-between">
         <div>
-          <p class="text-[11px] uppercase tracking-wider text-violet-200 font-semibold">Coordinator Guard</p>
-          <h3 id="pinModalTitle" class="text-lg font-extrabold">Enter Ajeet's PIN</h3>
+          <p class="text-[11px] uppercase tracking-wider text-violet-200 font-semibold">Coordinator Sign In</p>
+          <h3 id="pinModalTitle" class="text-lg font-extrabold">Coordinator Login</h3>
         </div>
         <button id="closePinModalBtn" type="button" class="h-8 w-8 rounded-full bg-white/15 flex items-center justify-center text-lg">&times;</button>
       </div>
-      <form id="pinForm" class="p-6 space-y-4">
-        <p id="pinModalDesc" class="text-xs text-slate-500">Enter your 4-digit coordinator passcode to enable payment entry.</p>
-        <input id="pinInput" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" required placeholder="4–6 digit PIN" class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-center text-2xl font-extrabold tracking-[0.35em] text-slate-900 focus:outline-none focus:border-violet-500" />
+      <form id="pinForm" class="p-6 space-y-3.5">
+        <p id="pinModalDesc" class="text-xs text-slate-500">Your coordinator email is prefilled. Enter your access code (min 6 characters) to add entries.</p>
+        <div>
+          <label for="coordLoginEmail" class="block text-xs font-semibold text-slate-700 mb-1">Coordinator Email</label>
+          <input id="coordLoginEmail" type="email" required class="w-full rounded-2xl bg-violet-50/70 border border-violet-200 px-3.5 py-2.5 text-sm font-mono text-slate-800 focus:outline-none focus:border-violet-500" />
+        </div>
+        <div>
+          <label for="pinInput" class="block text-xs font-semibold text-slate-700 mb-1">Access Code / Password</label>
+          <input id="pinInput" type="password" minlength="6" required placeholder="Enter coordinator passcode" class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3 text-base font-bold text-slate-900 focus:outline-none focus:border-violet-500" />
+        </div>
         <p id="pinError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
         <button id="pinSubmitBtn" type="submit" class="w-full py-3.5 rounded-2xl purple-card text-white font-bold text-sm active:scale-[0.98] transition">
-          Unlock Coordinator Mode
-        </button>
-        <button id="resetPinBtn" type="button" class="hidden w-full py-2 text-xs font-semibold text-violet-700 hover:underline">
-          Change Coordinator PIN
+          Unlock Coordinator Access
         </button>
       </form>
     </div>
@@ -644,11 +634,12 @@
       "Shivani Devi"
 ];
     const FIXED_TARGET = 1400;
-    const EMBEDDED_AJEET_PIN = "2025"; // Embedded default (note: visible in client source)
-    const PIN_UNLOCK_KEY = "insignia_coord_pin_until_v3";
-    const PIN_TTL_MS = 30 * 60 * 1000;
-    let activeCoordinatorPin = EMBEDDED_AJEET_PIN;
-    let coordinatorPinUpdatedAt = "Embedded default";
+    const ADMIN_EMAIL = "ak005official@gmail.com";
+    const DEFAULT_COORD_NAME = "Ajeet";
+    const DEFAULT_COORD_EMAIL = "ajeet@insignia.local";
+    let activeCoordName = DEFAULT_COORD_NAME;
+    let activeCoordEmail = DEFAULT_COORD_EMAIL;
+    let coordConfigSource = "Default config";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBRpZjOh0_CL7Xnt2e_jiVQ524LUCqsKQM",
@@ -665,6 +656,7 @@
     const contributionsRef = collection(db, "contributions");
 
     let isAdmin = false;
+    let isCoordinator = false;
     let currentUser = null;
     let allRecords = [];
     let unsubscribeRecords = null;
@@ -683,19 +675,17 @@
       }[ch]));
     }
 
-    async function hashPin(pin) {
-      const enc = new TextEncoder().encode(`insignia-v3:${pin}`);
-      const buf = await crypto.subtle.digest("SHA-256", enc);
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    let coordPinRevealed = false;
     const coordConfigDocRef = doc(db, "config", "coordinators");
 
-    function isCoordinatorPinUnlocked() {
-      if (isAdmin) return true;
-      const until = Number(localStorage.getItem(PIN_UNLOCK_KEY) || 0);
-      return Date.now() < until;
+    function canAddEntries() {
+      return isAdmin || isCoordinator;
+    }
+
+    function applyCoordinatorLabels() {
+      const welcomeName = document.getElementById("welcomeCoordName");
+      if (welcomeName) welcomeName.textContent = `${activeCoordName}!`;
+      const coordEmailInput = document.getElementById("coordLoginEmail");
+      if (coordEmailInput) coordEmailInput.value = activeCoordEmail;
     }
 
     function renderCoordinatorAdminPanel() {
@@ -708,33 +698,32 @@
       }
       lockedNotice.classList.add("hidden");
       panel.classList.remove("hidden");
-      const display = document.getElementById("coordCurrentPinDisplay");
-      const toggleBtn = document.getElementById("toggleCoordPinMaskBtn");
-      display.textContent = coordPinRevealed ? activeCoordinatorPin : "•".repeat(activeCoordinatorPin.length);
-      toggleBtn.textContent = coordPinRevealed ? "Hide" : "Show";
-      document.getElementById("coordPinMeta").textContent = `Source: ${coordinatorPinUpdatedAt}`;
+      document.getElementById("coordDisplayName").textContent = activeCoordName;
+      document.getElementById("coordDisplayEmail").textContent = activeCoordEmail;
+      document.getElementById("coordPinMeta").textContent = `Source: ${coordConfigSource}`;
+      document.getElementById("newCoordNameInput").value = activeCoordName;
+      document.getElementById("newCoordEmailInput").value = activeCoordEmail;
     }
 
     async function loadCoordinatorConfig() {
-      if (!isAdmin) {
-        activeCoordinatorPin = EMBEDDED_AJEET_PIN;
-        coordinatorPinUpdatedAt = "Embedded in index.html";
-        renderCoordinatorAdminPanel();
-        return;
-      }
       try {
         const snap = await getDoc(coordConfigDocRef);
-        if (snap.exists() && snap.data().ajeetPin) {
-          activeCoordinatorPin = String(snap.data().ajeetPin);
-          coordinatorPinUpdatedAt = "Firestore synced (Admin updated)";
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.name) activeCoordName = String(data.name).trim();
+          if (data.email) activeCoordEmail = String(data.email).trim().toLowerCase();
+          coordConfigSource = "Firestore synced (config/coordinators)";
         } else {
-          activeCoordinatorPin = EMBEDDED_AJEET_PIN;
-          coordinatorPinUpdatedAt = "Embedded in index.html";
+          activeCoordName = DEFAULT_COORD_NAME;
+          activeCoordEmail = DEFAULT_COORD_EMAIL;
+          coordConfigSource = "Default config (save below to sync)";
         }
       } catch {
-        activeCoordinatorPin = EMBEDDED_AJEET_PIN;
-        coordinatorPinUpdatedAt = "Embedded in index.html";
+        activeCoordName = DEFAULT_COORD_NAME;
+        activeCoordEmail = DEFAULT_COORD_EMAIL;
+        coordConfigSource = "Default config";
       }
+      applyCoordinatorLabels();
       renderCoordinatorAdminPanel();
     }
 
@@ -747,41 +736,36 @@
       if (isAdmin) {
         dot.className = "h-2.5 w-2.5 rounded-full bg-emerald-500 shrink-0";
         title.textContent = "Admin Override Active";
-        sub.textContent = "Direct Add, Edit, Delete, CSV & Coords unlocked";
+        sub.textContent = "Add, Edit, Delete, CSV & Coords unlocked";
         btn.textContent = "Coords";
         btn.className = "px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-[11px] font-bold shrink-0";
-        return;
-      }
-
-      if (isCoordinatorPinUnlocked()) {
+      } else if (isCoordinator) {
         dot.className = "h-2.5 w-2.5 rounded-full bg-emerald-500 shrink-0";
-        title.textContent = "Coordinator PIN Unlocked";
-        sub.textContent = "Add Entry enabled for 30 mins";
-        btn.textContent = "Lock";
+        title.textContent = `${activeCoordName} Signed In`;
+        sub.textContent = "Add Entry unlocked (read-only for Edit/Delete)";
+        btn.textContent = "Sign Out";
         btn.className = "px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold shrink-0";
       } else {
         dot.className = "h-2.5 w-2.5 rounded-full bg-amber-400 shrink-0";
-        title.textContent = "Coordinator PIN Locked";
-        sub.textContent = "Enter Ajeet's passcode to add payments";
-        btn.textContent = "Unlock PIN";
+        title.textContent = "Coordinator Sign-In Required";
+        sub.textContent = "Tap Sign In to log payments";
+        btn.textContent = "Sign In";
         btn.className = "px-3 py-1.5 rounded-xl bg-violet-600 text-white text-[11px] font-bold shrink-0";
       }
     }
 
     const pinModal = document.getElementById("pinModal");
+    const coordLoginEmail = document.getElementById("coordLoginEmail");
     const pinInput = document.getElementById("pinInput");
     const pinError = document.getElementById("pinError");
-    const resetPinBtn = document.getElementById("resetPinBtn");
 
     function openPinModal(mode = "unlock", nextTab = null) {
       pinMode = mode;
       pendingTabAfterPin = nextTab;
+      coordLoginEmail.value = activeCoordEmail;
       pinInput.value = "";
       pinError.classList.add("hidden");
-      document.getElementById("pinModalTitle").textContent = "Enter Coordinator PIN";
-      document.getElementById("pinModalDesc").textContent = "Enter Ajeet's embedded coordinator passcode to unlock Add Entry.";
-      document.getElementById("pinSubmitBtn").textContent = "Unlock Coordinator Mode";
-      resetPinBtn.classList.remove("hidden");
+      document.getElementById("pinModalTitle").textContent = `${activeCoordName} Login`;
       pinModal.classList.remove("hidden");
       pinInput.focus();
     }
@@ -791,106 +775,66 @@
       pinModal.classList.add("hidden");
     });
 
-    resetPinBtn.addEventListener("click", () => {
-      pinModal.classList.add("hidden");
-      if (isAdmin) {
-        switchTab("tabCoordinators", true);
-      } else {
-        openAdminModal();
-      }
-    });
-
-    document.getElementById("pinActionBtn").addEventListener("click", () => {
+    document.getElementById("pinActionBtn").addEventListener("click", async () => {
       if (isAdmin) {
         switchTab("tabCoordinators", true);
         return;
       }
-      if (isCoordinatorPinUnlocked()) {
-        localStorage.removeItem(PIN_UNLOCK_KEY);
-        updatePinUI();
-        showGreeting("PIN Locked", "Add Entry is now protected.");
-      } else {
-        openPinModal("unlock");
+      if (isCoordinator) {
+        await signOut(auth);
+        await signInAnonymously(auth);
+        showGreeting("Signed out", "Switched back to read-only view.");
+        return;
       }
+      openPinModal("unlock");
     });
 
     document.getElementById("pinForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const raw = pinInput.value.trim();
-      if (!/^[0-9]{4,6}$/.test(raw)) {
-        pinError.textContent = "Use 4 to 6 digits only.";
+      const email = coordLoginEmail.value.trim().toLowerCase();
+      const pass = pinInput.value;
+      pinError.classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        pinModal.classList.add("hidden");
+        showGreeting(`Welcome, ${activeCoordName}!`, "Coordinator access unlocked for Add Entry.");
+        if (pendingTabAfterPin) {
+          const t = pendingTabAfterPin;
+          pendingTabAfterPin = null;
+          switchTab(t, true);
+        }
+      } catch (err) {
+        pinError.textContent = "Invalid coordinator email or access code.";
         pinError.classList.remove("hidden");
-        return;
-      }
-      if (raw !== activeCoordinatorPin) {
-        pinError.textContent = "Incorrect coordinator passcode.";
-        pinError.classList.remove("hidden");
-        return;
-      }
-      localStorage.setItem(PIN_UNLOCK_KEY, String(Date.now() + PIN_TTL_MS));
-      pinModal.classList.add("hidden");
-      updatePinUI();
-      showGreeting("Coordinator Unlocked", "Ready to log DLT 2025 entries.");
-      if (pendingTabAfterPin) {
-        const t = pendingTabAfterPin;
-        pendingTabAfterPin = null;
-        switchTab(t, true);
       }
     });
 
     document.getElementById("coordOpenAdminBtn").addEventListener("click", openAdminModal);
-    document.getElementById("toggleCoordPinMaskBtn").addEventListener("click", () => {
-      coordPinRevealed = !coordPinRevealed;
-      renderCoordinatorAdminPanel();
-    });
-    document.getElementById("copyCoordPinBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(activeCoordinatorPin);
-        showGreeting("Copied!", "Ajeet's coordinator passcode copied.");
-      } catch {}
-    });
-    document.getElementById("coordPinUpdateForm").addEventListener("submit", async (e) => {
+    document.getElementById("coordConfigForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isAdmin) return;
-      const nextPin = document.getElementById("newCoordPinInput").value.trim();
-      if (!/^[0-9]{4,6}$/.test(nextPin)) return;
+      const nextName = document.getElementById("newCoordNameInput").value.trim();
+      const nextEmail = document.getElementById("newCoordEmailInput").value.trim().toLowerCase();
       const feedback = document.getElementById("coordSaveFeedback");
+      if (!nextName || !nextEmail) return;
       try {
         await setDoc(coordConfigDocRef, {
-          ajeetPin: nextPin,
-          updatedBy: currentUser?.email || "Ak005official@gmail.com",
+          name: nextName,
+          email: nextEmail,
+          updatedBy: currentUser?.email || ADMIN_EMAIL,
           updatedAt: serverTimestamp()
         }, { merge: true });
-        activeCoordinatorPin = nextPin;
-        coordinatorPinUpdatedAt = "Firestore synced (just now)";
-        coordPinRevealed = true;
+        activeCoordName = nextName;
+        activeCoordEmail = nextEmail;
+        coordConfigSource = "Firestore synced (just now)";
+        applyCoordinatorLabels();
         renderCoordinatorAdminPanel();
-        document.getElementById("newCoordPinInput").value = "";
-        feedback.textContent = `Updated Ajeet's passcode to ${nextPin}.`;
+        updateRoleUI();
+        feedback.textContent = `Saved! Prefilled coordinator is now ${nextName} (${nextEmail}).`;
+        feedback.className = "text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2";
         feedback.classList.remove("hidden");
       } catch (err) {
-        feedback.textContent = `Could not save to Firestore: ${err.message}`;
-        feedback.className = "text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2";
-        feedback.classList.remove("hidden");
-      }
-    });
-    document.getElementById("resetEmbeddedPinBtn").addEventListener("click", async () => {
-      if (!isAdmin) return;
-      const feedback = document.getElementById("coordSaveFeedback");
-      try {
-        await setDoc(coordConfigDocRef, {
-          ajeetPin: EMBEDDED_AJEET_PIN,
-          updatedBy: currentUser?.email || "Ak005official@gmail.com",
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-        activeCoordinatorPin = EMBEDDED_AJEET_PIN;
-        coordinatorPinUpdatedAt = "Reset to embedded default";
-        coordPinRevealed = true;
-        renderCoordinatorAdminPanel();
-        feedback.textContent = `Reset to embedded default (${EMBEDDED_AJEET_PIN}).`;
-        feedback.classList.remove("hidden");
-      } catch (err) {
-        feedback.textContent = `Reset failed: ${err.message}`;
+        feedback.textContent = `Save failed: ${err.message}`;
         feedback.className = "text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2";
         feedback.classList.remove("hidden");
       }
@@ -900,7 +844,7 @@
     const tabs = ["tabHome", "tabAdd", "tabBatch", "tabCoordinators"];
     function switchTab(tabId, skipPinGuard = false) {
       if (tabId === "tabAdd" && !isAdmin && !skipPinGuard) {
-        if (!isCoordinatorPinUnlocked()) {
+        if (!canAddEntries()) {
           openPinModal("unlock", "tabAdd");
           return;
         }
@@ -929,7 +873,7 @@
     document.getElementById("getStartedBtn").addEventListener("click", () => {
       sessionStorage.setItem("insignia_started", "1");
       getStartedScreen.classList.add("hidden");
-      if (!isAdmin && !isCoordinatorPinUnlocked()) {
+      if (!canAddEntries()) {
         openPinModal("unlock", "tabAdd");
       }
     });
@@ -1166,16 +1110,26 @@
         navAdminLabel.textContent = "Logout";
         homeExportLabel.textContent = "Export";
         authStatusText.textContent = "Admin active";
-      } else {
+      } else if (isCoordinator && currentUser) {
         headerSub.textContent = "Hello, Coordinator";
-        headerName.textContent = "Ajeet (Insignia)";
+        headerName.textContent = `${activeCoordName} (Insignia)`;
         roleChip.textContent = "Coordinator";
+        roleChip.className = "px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700";
+        headerAuthBtn.textContent = "Sign Out";
+        headerAuthBtn.className = "h-10 px-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600 active:scale-95 transition";
+        navAdminLabel.textContent = "Logout";
+        homeExportLabel.textContent = "Admin CSV";
+        authStatusText.textContent = "Coordinator active";
+      } else {
+        headerSub.textContent = "Live Tracker";
+        headerName.textContent = `${activeCoordName} (Insignia)`;
+        roleChip.textContent = "Viewer";
         roleChip.className = "px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-100 text-violet-700";
         headerAuthBtn.textContent = "Admin";
         headerAuthBtn.className = "h-10 px-3.5 rounded-2xl bg-white border border-violet-100 shadow-sm text-xs font-bold text-violet-700 active:scale-95 transition";
         navAdminLabel.textContent = "Admin";
         homeExportLabel.textContent = "Admin CSV";
-        authStatusText.textContent = "Live sync";
+        authStatusText.textContent = "Read-only sync";
       }
       updatePinUI();
       renderCoordinatorAdminPanel();
@@ -1194,17 +1148,19 @@
         return;
       }
       currentUser = user;
-      isAdmin = !user.isAnonymous && Boolean(user.email);
       await loadCoordinatorConfig();
+      const userEmail = (user.email || "").toLowerCase();
+      isAdmin = !user.isAnonymous && userEmail === ADMIN_EMAIL;
+      isCoordinator = !user.isAnonymous && !isAdmin && userEmail === activeCoordEmail;
       updateRoleUI();
       startRealtimeListener();
     });
 
     async function handleAuthButton() {
-      if (isAdmin) {
+      if (isAdmin || isCoordinator) {
         await signOut(auth);
         await signInAnonymously(auth);
-        showGreeting("Signed out", "Switched back to Coordinator View.");
+        showGreeting("Signed out", "Switched back to Read-Only View.");
       } else {
         openAdminModal();
       }
@@ -1235,7 +1191,7 @@
     document.getElementById("contributionForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) return;
-      if (!isCoordinatorPinUnlocked()) {
+      if (!canAddEntries()) {
         openPinModal(localStorage.getItem(PIN_STORAGE_KEY) ? "unlock" : "setup", "tabAdd");
         return;
       }
@@ -1262,7 +1218,7 @@
           mode,
           status,
           notes,
-          addedBy: isAdmin ? currentUser.email : "Coordinator (Ajeet)",
+          addedBy: isAdmin ? currentUser.email : `Coordinator (${activeCoordName})`,
           createdAt: serverTimestamp()
         });
         e.target.reset();
@@ -1496,7 +1452,7 @@
       });
 
       const digest = [
-        "*Insignia v3.0 — DLT 2025 Dues Update*",
+        "*Insignia v4.0 — DLT 2025 Dues Update*",
         `Total Collected: ₹${totalCollected.toLocaleString("en-IN")} / ₹${targetTotal.toLocaleString("en-IN")}`,
         `Remaining Due: ₹${remainingTotal.toLocaleString("en-IN")}`,
         `Settled: ${settledCount}/60 • Pending/Due: ${unpaidLines.length}`,
@@ -1555,7 +1511,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "insignia-v3.0-contributions.csv";
+      a.download = "insignia-v4.0-contributions.csv";
       a.click();
       URL.revokeObjectURL(url);
     });
