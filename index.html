@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Insignia v5.0 — DLT 2025 Contribution Portal</title>
+  <title>Insignia v5.1 — DLT 2025 Contribution Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -106,7 +106,7 @@
     <div class="relative z-10 w-full max-w-md flex items-center justify-between pt-2">
       <div class="flex items-center gap-2.5">
         <span class="h-10 w-10 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center font-extrabold text-lg border border-white/30">I</span>
-        <span class="font-bold text-lg tracking-tight">Insignia v5.0</span>
+        <span class="font-bold text-lg tracking-tight">Insignia v5.1</span>
       </div>
       <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 border border-white/25">₹1,400 Fixed</span>
     </div>
@@ -398,9 +398,12 @@
           </div>
           <select id="trackerFilter" class="rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700">
             <option value="ALL">All (60)</option>
+            <option value="ACTIVE_IN">Participating</option>
             <option value="MISSING">Not Logged</option>
             <option value="PARTIAL">Partial / Due</option>
             <option value="PAID">Settled (₹1,400)</option>
+            <option value="OPTED_OUT">Opted Out</option>
+            <option value="LEFT_COURSE">Left Course</option>
           </select>
         </div>
         <div id="trackerList" class="divide-y divide-slate-100 max-h-[60vh] overflow-y-auto no-scrollbar"></div>
@@ -614,6 +617,42 @@
     </div>
   </div>
 
+  <!-- ==================== ADMIN MEMBER STATUS MODAL ==================== -->
+  <div id="memberStatusModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl">
+      <div class="purple-card px-6 py-4 text-white flex items-center justify-between">
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-violet-200 font-semibold">Admin Controls</p>
+          <h3 id="memberStatusTitle" class="text-base font-extrabold">Update Batchmate Status</h3>
+        </div>
+        <button id="closeMemberStatusBtn" type="button" class="h-8 w-8 rounded-full bg-white/15 flex items-center justify-center text-lg">&times;</button>
+      </div>
+      <form id="memberStatusForm" class="p-6 space-y-4">
+        <input id="statusMemberName" type="hidden" />
+        <p id="statusMemberMeta" class="text-xs font-semibold text-slate-500">DLT/01</p>
+        <div>
+          <label for="courseStatusSelect" class="block text-xs font-semibold text-slate-700 mb-1">Course / Cohort Status</label>
+          <select id="courseStatusSelect" class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-3 text-sm font-semibold text-slate-800 focus:outline-none focus:border-violet-500">
+            <option value="ACTIVE">Active (In Batch)</option>
+            <option value="LEFT_COURSE">Left Course (Excluded from target &amp; dues)</option>
+          </select>
+        </div>
+        <div>
+          <label for="eventStatusSelect" class="block text-xs font-semibold text-slate-700 mb-1">Freshers / Event Participation</label>
+          <select id="eventStatusSelect" class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-3 text-sm font-semibold text-slate-800 focus:outline-none focus:border-violet-500">
+            <option value="PARTICIPATING">Participating (Counts in ₹1,400 target)</option>
+            <option value="OPTED_OUT">Opted Out (Non-participating, no dues)</option>
+            <option value="PENDING">Pending Confirmation</option>
+          </select>
+        </div>
+        <p id="memberStatusFeedback" class="hidden text-xs font-semibold rounded-xl px-3 py-2"></p>
+        <button type="submit" class="w-full py-3.5 rounded-2xl purple-card text-white font-bold text-sm active:scale-[0.98] transition">
+          Save Status &amp; Recalculate Live Totals
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
     import {
@@ -680,7 +719,7 @@
       "Maryam Shadab",
       "Pragya Yadav",
       "Astha Yadav",
-      "Kuraisha Nisha",
+      "Kuralsha Nisha",
       "Ankita",
       "Mansi Yadav",
       "Neelakshi Yadav",
@@ -691,7 +730,7 @@
       "Rekha Yadav",
       "Avantika Gupta",
       "Shivangi Prajapati",
-      "MD Aman",
+      "Mohammad Aman",
       "Ashutosh Chandra",
       "Anurag Rajpoot",
       "Neha Kumaree",
@@ -743,6 +782,44 @@
     }
 
     const coordConfigDocRef = doc(db, "config", "coordinators");
+    const memberStatusDocRef = doc(db, "config", "memberStatuses");
+    let memberStatuses = {}; // { [name]: { course: "ACTIVE"|"LEFT_COURSE", event: "PARTICIPATING"|"OPTED_OUT"|"PENDING" } }
+    let unsubscribeMemberStatuses = null;
+
+    function getMemberStatus(name) {
+      const entry = memberStatuses[name] || {};
+      const course = entry.course === "LEFT_COURSE" ? "LEFT_COURSE" : "ACTIVE";
+      let event = entry.event;
+      if (!event) {
+        event = course === "ACTIVE" ? "PARTICIPATING" : "PENDING";
+      }
+      return { course, event };
+    }
+
+    function isExcludedFromTarget(name) {
+      const st = getMemberStatus(name);
+      return st.course === "LEFT_COURSE" || st.event === "OPTED_OUT";
+    }
+
+    function getExportTag(name) {
+      const st = getMemberStatus(name);
+      if (st.course === "LEFT_COURSE") return "LEFT_COURSE";
+      if (st.event === "OPTED_OUT") return "ACTIVE_OUT";
+      return "ACTIVE_IN";
+    }
+
+    function startMemberStatusListener() {
+      if (unsubscribeMemberStatuses) unsubscribeMemberStatuses();
+      unsubscribeMemberStatuses = onSnapshot(memberStatusDocRef, (snap) => {
+        memberStatuses = snap.exists() ? (snap.data().members || {}) : {};
+        updateStats();
+        renderTracker();
+        renderAutocomplete(contributorSearch.value);
+      }, (err) => {
+        if (!auth.currentUser && err?.code === "permission-denied") return;
+        console.warn("Member status listener:", err.message);
+      });
+    }
 
     function canAddEntries() {
       return isAdmin || isCoordinator;
@@ -849,6 +926,7 @@
       }
       if (isCoordinator) {
         if (unsubscribeRecords) { unsubscribeRecords(); unsubscribeRecords = null; }
+        if (unsubscribeMemberStatuses) { unsubscribeMemberStatuses(); unsubscribeMemberStatuses = null; }
         await signOut(auth);
         await signInAnonymously(auth);
         showGreeting("Signed out", "Switched back to read-only view.");
@@ -1228,11 +1306,13 @@
       isCoordinator = !user.isAnonymous && !isAdmin && userEmail === activeCoordEmail;
       updateRoleUI();
       startRealtimeListener();
+      startMemberStatusListener();
     });
 
     async function handleAuthButton() {
       if (isAdmin || isCoordinator) {
         if (unsubscribeRecords) { unsubscribeRecords(); unsubscribeRecords = null; }
+        if (unsubscribeMemberStatuses) { unsubscribeMemberStatuses(); unsubscribeMemberStatuses = null; }
         await signOut(auth);
         await signInAnonymously(auth);
         showGreeting("Signed out", "Switched back to Read-Only View.");
@@ -1328,24 +1408,48 @@
         .filter((r) => r.status === "Paid" || r.status === "Partial")
         .reduce((sum, r) => sum + Number(r.amount || 0), 0);
 
+      let activeHeadcount = 0;
+      let leftCount = 0;
+      let optedOutCount = 0;
       let settledCount = 0;
       let partialCount = 0;
       let missingCount = 0;
+      let remainingTotal = 0;
 
       BATCHMATES.forEach((name) => {
+        const st = getMemberStatus(name);
         const paid = getPersonPaidTotal(name);
         const count = getPersonEntriesCount(name);
+
+        if (st.course === "LEFT_COURSE") {
+          leftCount += 1;
+          return;
+        }
+        if (st.event === "OPTED_OUT") {
+          optedOutCount += 1;
+          return;
+        }
+
+        activeHeadcount += 1;
+        remainingTotal += Math.max(0, FIXED_TARGET - paid);
         if (count === 0) missingCount += 1;
         else if (paid >= FIXED_TARGET) settledCount += 1;
         else partialCount += 1;
       });
 
-      const targetTotal = FIXED_TARGET * BATCHMATES.length;
-      const remainingTotal = Math.max(0, targetTotal - totalCollected);
-      const pct = Math.min(100, Math.round((totalCollected / targetTotal) * 100));
+      const targetTotal = FIXED_TARGET * activeHeadcount;
+      const pct = targetTotal > 0 ? Math.min(100, Math.round((totalCollected / targetTotal) * 100)) : 0;
 
+      const cardTargetLabel = document.querySelector("#tabHome .purple-card .text-violet-100");
+      if (cardTargetLabel) {
+        cardTargetLabel.textContent = `Total Collected • Target ₹${targetTotal.toLocaleString("en-IN")} (${activeHeadcount} active)`;
+      }
       document.getElementById("totalCollected").textContent = `₹${totalCollected.toLocaleString("en-IN")}`;
-      document.getElementById("collectedMeta").textContent = `${settledCount}/60 settled • ₹${remainingTotal.toLocaleString("en-IN")} remaining`;
+      const exclParts = [];
+      if (leftCount) exclParts.push(`${leftCount} left`);
+      if (optedOutCount) exclParts.push(`${optedOutCount} opted out`);
+      const exclSuffix = exclParts.length ? ` • ${exclParts.join(", ")}` : "";
+      document.getElementById("collectedMeta").textContent = `${settledCount}/${activeHeadcount} settled • ₹${remainingTotal.toLocaleString("en-IN")} remaining${exclSuffix}`;
       document.getElementById("coveragePct").textContent = `${pct}%`;
       document.getElementById("coverageBar").style.width = `${pct}%`;
       document.getElementById("paidCount").textContent = String(settledCount);
@@ -1471,27 +1575,58 @@
       const mode = trackerFilter.value;
 
       const items = BATCHMATES.map((name, idx) => {
+        const st = getMemberStatus(name);
         const count = getPersonEntriesCount(name);
         const total = getPersonPaidTotal(name);
         const remaining = Math.max(0, FIXED_TARGET - total);
+        const excluded = st.course === "LEFT_COURSE" || st.event === "OPTED_OUT";
         const state = count === 0 ? "MISSING" : total >= FIXED_TARGET ? "PAID" : "PARTIAL";
-        return { name, roll: `DLT/${String(idx + 1).padStart(2, "0")}`, total, remaining, state, count };
-      }).filter((item) => mode === "ALL" || item.state === mode);
+        return { name, roll: `DLT/${String(idx + 1).padStart(2, "0")}`, total, remaining, state, count, st, excluded };
+      }).filter((item) => {
+        if (mode === "ALL") return true;
+        if (mode === "LEFT_COURSE") return item.st.course === "LEFT_COURSE";
+        if (mode === "OPTED_OUT") return item.st.course !== "LEFT_COURSE" && item.st.event === "OPTED_OUT";
+        if (mode === "ACTIVE_IN") return !item.excluded;
+        return !item.excluded && item.state === mode;
+      });
 
-      document.getElementById("trackerSubtitle").textContent = `Target ₹1,400 each • Showing ${items.length} of 60`;
+      const activeCount = BATCHMATES.filter((n) => !isExcludedFromTarget(n)).length;
+      document.getElementById("trackerSubtitle").textContent = `Target ₹1,400 • ${activeCount} participating • Showing ${items.length}`;
 
       list.innerHTML = items.map((item) => {
-        const pill = item.state === "PAID"
-          ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Paid ₹${item.total.toLocaleString("en-IN")}</span>`
-          : item.state === "PARTIAL"
-            ? `<button type="button" data-quickadd="${esc(item.name)}" class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">Due ₹${item.remaining.toLocaleString("en-IN")} +</button>`
-            : `<button type="button" data-quickadd="${esc(item.name)}" class="text-[11px] font-bold text-violet-700 bg-violet-50 px-2.5 py-1 rounded-full">+ Log ₹1,400</button>`;
-        return `<div class="py-2.5 flex items-center justify-between">
-          <div>
-            <p class="text-sm font-semibold text-slate-800">${esc(item.name)}</p>
+        let statusBadge = "";
+        if (item.st.course === "LEFT_COURSE") {
+          statusBadge = `<span class="ml-1.5 text-[10px] font-bold text-slate-600 bg-slate-200/80 px-1.5 py-0.5 rounded">Left Course</span>`;
+        } else if (item.st.event === "OPTED_OUT") {
+          statusBadge = `<span class="ml-1.5 text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-1.5 py-0.5 rounded">Opted Out</span>`;
+        } else if (item.st.event === "PENDING") {
+          statusBadge = `<span class="ml-1.5 text-[10px] font-bold text-violet-700 bg-violet-50 px-1.5 py-0.5 rounded">Pending</span>`;
+        }
+
+        let rightAction = "";
+        if (item.excluded) {
+          rightAction = `<span class="text-[11px] font-semibold text-slate-400">${item.total > 0 ? `₹${item.total} logged` : "Excluded"}</span>`;
+        } else if (item.state === "PAID") {
+          rightAction = `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Paid ₹${item.total.toLocaleString("en-IN")}</span>`;
+        } else if (item.state === "PARTIAL") {
+          rightAction = `<button type="button" data-quickadd="${esc(item.name)}" class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">Due ₹${item.remaining.toLocaleString("en-IN")} +</button>`;
+        } else {
+          rightAction = `<button type="button" data-quickadd="${esc(item.name)}" class="text-[11px] font-bold text-violet-700 bg-violet-50 px-2.5 py-1 rounded-full">+ Log ₹1,400</button>`;
+        }
+
+        const adminStatusBtn = isAdmin
+          ? `<button type="button" data-status-edit="${esc(item.name)}" class="text-[10px] font-bold text-violet-700 bg-violet-50 border border-violet-200 px-2 py-0.5 rounded-lg">Status</button>`
+          : "";
+
+        return `<div class="py-2.5 flex items-center justify-between gap-2 ${item.excluded ? "opacity-75" : ""}">
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-slate-800 truncate">${esc(item.name)}${statusBadge}</p>
             <p class="text-[11px] text-slate-400">${item.roll}${item.count > 0 ? ` • ${item.count} shift${item.count > 1 ? "s" : ""} (₹${item.total})` : ""}</p>
           </div>
-          ${pill}
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${adminStatusBtn}
+            ${rightAction}
+          </div>
         </div>`;
       }).join("");
 
@@ -1501,7 +1636,57 @@
           switchTab("tabAdd");
         });
       });
+
+      if (isAdmin) {
+        list.querySelectorAll("[data-status-edit]").forEach((btn) => {
+          btn.addEventListener("click", () => openMemberStatusModal(btn.dataset.statusEdit));
+        });
+      }
     }
+
+    const memberStatusModal = document.getElementById("memberStatusModal");
+    function openMemberStatusModal(name) {
+      const idx = BATCHMATES.indexOf(name);
+      const roll = idx >= 0 ? `DLT/${String(idx + 1).padStart(2, "0")}` : "";
+      const st = getMemberStatus(name);
+      document.getElementById("statusMemberName").value = name;
+      document.getElementById("memberStatusTitle").textContent = name;
+      document.getElementById("statusMemberMeta").textContent = `${roll} • Live Firestore Status`;
+      document.getElementById("courseStatusSelect").value = st.course;
+      document.getElementById("eventStatusSelect").value = st.event;
+      const fb = document.getElementById("memberStatusFeedback");
+      fb.classList.add("hidden");
+      memberStatusModal.classList.remove("hidden");
+    }
+    document.getElementById("closeMemberStatusBtn").addEventListener("click", () => {
+      memberStatusModal.classList.add("hidden");
+    });
+    document.getElementById("memberStatusForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const name = document.getElementById("statusMemberName").value;
+      const course = document.getElementById("courseStatusSelect").value;
+      const event = document.getElementById("eventStatusSelect").value;
+      const fb = document.getElementById("memberStatusFeedback");
+      try {
+        await setDoc(memberStatusDocRef, {
+          members: { [name]: { course, event } },
+          updatedBy: currentUser?.email || ADMIN_EMAIL,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        memberStatuses[name] = { course, event };
+        updateStats();
+        renderTracker();
+        fb.textContent = "Saved! Live totals & tracker updated.";
+        fb.className = "text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2";
+        fb.classList.remove("hidden");
+        setTimeout(() => memberStatusModal.classList.add("hidden"), 450);
+      } catch (err) {
+        fb.textContent = `Save failed: ${err.message}`;
+        fb.className = "text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2";
+        fb.classList.remove("hidden");
+      }
+    });
 
     // WhatsApp Dues Digest Preview & Share
     const waPreviewModal = document.getElementById("waPreviewModal");
@@ -1511,14 +1696,21 @@
       const totalCollected = allRecords
         .filter((r) => r.status === "Paid" || r.status === "Partial")
         .reduce((sum, r) => sum + Number(r.amount || 0), 0);
-      const targetTotal = FIXED_TARGET * BATCHMATES.length;
-      const remainingTotal = Math.max(0, targetTotal - totalCollected);
-
       const unpaidLines = [];
+      let activeCount = 0;
+      let leftCount = 0;
+      let optedOutCount = 0;
       let settledCount = 0;
+      let remainingTotal = 0;
+
       BATCHMATES.forEach((name, idx) => {
+        const st = getMemberStatus(name);
+        if (st.course === "LEFT_COURSE") { leftCount += 1; return; }
+        if (st.event === "OPTED_OUT") { optedOutCount += 1; return; }
+        activeCount += 1;
         const paid = getPersonPaidTotal(name);
         const rem = Math.max(0, FIXED_TARGET - paid);
+        remainingTotal += rem;
         if (rem === 0) {
           settledCount += 1;
         } else {
@@ -1527,13 +1719,19 @@
         }
       });
 
+      const targetTotal = FIXED_TARGET * activeCount;
+      const exclFooter = (leftCount || optedOutCount)
+        ? `Excluded: ${leftCount} left course, ${optedOutCount} opted out`
+        : "Excluded: None";
+
       const digest = [
-        "*Insignia v5.0 — DLT 2025 Dues Update*",
+        "*Insignia v5.1 — DLT 2025 Dues Update*",
         `Total Collected: ₹${totalCollected.toLocaleString("en-IN")} / ₹${targetTotal.toLocaleString("en-IN")}`,
         `Remaining Due: ₹${remainingTotal.toLocaleString("en-IN")}`,
-        `Settled: ${settledCount}/60 • Pending/Due: ${unpaidLines.length}`,
+        `Settled: ${settledCount}/${activeCount} • Pending/Due: ${unpaidLines.length}`,
+        exclFooter,
         "",
-        unpaidLines.length ? "*Yet to Complete ₹1,400:*" : "*All 60 batchmates settled!*",
+        unpaidLines.length ? "*Yet to Complete ₹1,400:*" : "*All participating batchmates settled!*",
         ...unpaidLines,
         "",
         "Portal: https://vrinda1906.github.io/Insignia/"
@@ -1570,9 +1768,10 @@
         openAdminModal();
         return;
       }
-      const headers = ["Contributor", "Shift", "Amount", "Mode", "Status", "Notes", "Added By"];
+      const headers = ["Contributor", "RosterTag", "Shift", "Amount", "Mode", "Status", "Notes", "Added By"];
       const rows = allRecords.map((r) => [
         r.contributorName || "",
+        getExportTag(r.contributorName || ""),
         r.shift || 1,
         r.amount || 0,
         r.mode || "",
@@ -1587,7 +1786,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "insignia-v5.0-contributions.csv";
+      a.download = "insignia-v5.1-contributions.csv";
       a.click();
       URL.revokeObjectURL(url);
     });
